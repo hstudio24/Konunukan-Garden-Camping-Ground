@@ -1,509 +1,413 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Highland Homestay Kundasang | Direct Booking Demo</title>
-  <meta name="description" content="A modern highland balcony retreat in Kundasang, Sabah, with Mount Kinabalu views. Demo direct-booking experience.">
-  <meta property="og:title" content="Highland Homestay Kundasang | Direct Booking Demo">
-  <meta property="og:description" content="Explore mountain-view rooms and a direct-booking demo in Kundasang, Sabah.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=1200&h=630&fit=crop">
-  <meta property="og:url" content="https://example.com/highland-homestay-demo">
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- Before going live, replace og:url and og:image with the production website URL and a 1200x630 branded image. -->
-  <script>
-  /* Any photo that fails to load gets a built-in mountain placeholder */
-  document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||i.dataset.fallback||!/^https?:/.test(i.getAttribute('src')||''))return;i.dataset.fallback=1;i.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="#DCE9DF"/><circle cx="305" cy="62" r="24" fill="#E8A83E"/><path d="M0 210L120 85l50 48 40-38 190 130v35H0z" fill="#315D4C"/><path d="M0 230l110-55 100 45 90-35 100 40v35H0z" fill="#172B25"/></svg>')},true);
-  </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: {
-      colors: { bg:'#F3F6F2', bgCard:'#FFFFFF', bgDeep:'#172B25', ink:'#26352F', inkSoft:'#63736B', accent:'#E8A83E', accentDark:'#9A6417', brand:'#315D4C', brandLight:'#DCE9DF' },
-      fontFamily: { display:['Cormorant Garamond','Georgia','serif'], sans:['Inter','Noto Sans SC','PingFang SC','Microsoft YaHei','sans-serif'] }
-    }}}
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-  <style>
-    :root{scroll-behavior:smooth;scroll-padding-top:100px} body{font-family:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:#F3F6F2;color:#26352F}
-    .demo-banner{background:#172B25;color:#fff;font-size:11px;letter-spacing:.04em;text-align:center;padding:9px 12px;z-index:60}
-    .hero{background:linear-gradient(90deg,rgba(12,29,23,.78),rgba(12,29,23,.16)),url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=2000&q=85') center/cover #315D4C}
-    .serif{font-family:"Cormorant Garamond",Georgia,serif}.glass{background:rgba(255,255,255,.94);backdrop-filter:blur(14px)}
-    .btn{border-radius:999px;padding:12px 20px;font-weight:700;transition:.2s}.btn-primary{background:#315D4C;color:#fff}.btn-primary:hover{background:#234536}
-    .btn-outline{border:1px solid #b9c9bd;color:#315D4C}.field{width:100%;border:1px solid #d7e0d8;border-radius:12px;padding:11px 12px;background:white;color:#26352F}
-    .card{background:#fff;border:1px solid #e4ebe5;border-radius:22px;overflow:hidden;box-shadow:0 8px 28px rgba(24,48,37,.06)}
-    .gallery-img{width:100%;height:220px;object-fit:cover;cursor:pointer;transition:transform .35s}.gallery-img:hover{transform:scale(1.03)}
-    .filter.active,.tab.active{background:#315D4C;color:white}.filter,.tab{border:1px solid #d4dfd6;border-radius:999px;padding:8px 15px;font-size:13px;white-space:nowrap}
-    .modal-backdrop{position:fixed;inset:0;background:rgba(10,20,16,.68);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
-    .modal-backdrop.open{display:flex}.modal-panel{background:#F8FAF7;border-radius:24px;max-height:92vh;overflow:auto;width:min(760px,100%);padding:24px;position:relative}
-    .calendar-day{height:39px;border-radius:10px;display:grid;place-items:center;font-size:13px;cursor:pointer}.calendar-day:hover:not(.disabled):not(.booked){background:#e5eee7}
-    .calendar-day.booked{background:repeating-linear-gradient(135deg,#f3dede,#f3dede 5px,#fff 5px,#fff 10px);text-decoration:line-through;color:#9b7777;cursor:not-allowed}
-    .calendar-day.disabled{color:#c0c8c1;cursor:not-allowed}.calendar-day.today{outline:2px solid #E8A83E}.calendar-day.selected{background:#315D4C;color:#fff}
-    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.reveal.visible{opacity:1;transform:none}
-    .toast{width:max-content;max-width:90vw;position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#172B25;color:white;padding:12px 18px;border-radius:999px;z-index:150;display:none;font-size:13px}
-    .bottom-nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #dce5dd;border-radius:24px;box-shadow:0 10px 30px rgba(20,42,29,.18)}
-    .bottom-nav .pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);background:#315D4C;border-radius:18px;transition:transform .4s cubic-bezier(.3,1.25,.5,1)}
-    .bottom-nav a{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;font-size:11px;font-weight:600;color:#52645a;transition:color .25s;-webkit-tap-highlight-color:transparent}
-    .bottom-nav a:active svg{transform:scale(.85)}.bottom-nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.bottom-nav a.active{color:#fff}
-    body:has(.modal-backdrop.open) .bottom-nav{display:none}
-    #quickSearch button[type=submit]{background:#315D4C}
-    #lightbox button{padding:8px}@media(max-width:767px){#lightbox .flex{position:relative;gap:0}#lightbox .flex button{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5);border-radius:99px;width:44px;height:44px;padding:0;line-height:1}#lightbox .flex button:first-child{left:6px}#lightbox .flex button:last-child{right:6px}}
-    .calendar-day.start,.calendar-day.end{background:#315D4C;color:#fff;text-decoration:none}
-    .lightbox-img{max-height:78vh;max-width:92vw;object-fit:contain}.step{display:none}.step.active{display:block}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-    @media(min-width:768px){.gallery-img{height:245px}}
-    @media(min-width:1024px){.bottom-nav{display:none}}
-  </style>
-  <script type="application/ld+json" id="businessSchema"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Demo direct-booking preview for a garden stay and camping ground in Kundasang, Sabah.">
+<meta property="og:title" content="Konunukan Garden & Camping Ground — Demo">
+<meta property="og:description" content="Wake up above the clouds. Garden mornings, campfire nights.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&h=630&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+<title>Konunukan Garden & Camping Ground | Demo Booking</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{bg:'#f4f1e8',bgCard:'#fffdf7',bgDeep:'#233d32',ink:'#493b30',inkSoft:'#74685c',accent:'#d77b3e',accentDark:'#a95328',brand:'#315b43',brandLight:'#dce8d9',night:'#172638',fire:'#e68142'},fontFamily:{serif:['Fraunces','Georgia','serif'],sans:['Nunito Sans','Arial','sans-serif']}}}};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1e8;--brand:#315b43;--accent:#d77b3e;--ink:#493b30;--night:#172638}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito Sans',Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.demo-top{position:sticky;top:0;z-index:80;background:#172638;color:white;text-align:center;padding:9px 12px;font-size:11px;letter-spacing:.04em}.site-header{position:sticky;top:35px;z-index:60;background:#f4f1e8ed;backdrop-filter:blur(12px);transition:box-shadow .2s}.site-header.scrolled{box-shadow:0 5px 22px #17263818}.hero{min-height:calc(100svh - 70px);position:relative;color:white;display:flex;align-items:center;background:#233d32;overflow:hidden}.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .8s;animation:kenburns 24s ease-in-out infinite alternate}.hero-bg.night{opacity:0;background-image:url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=2200&q=85&auto=format&fit=crop')}.hero.is-night .hero-bg.day{opacity:0}.hero.is-night .hero-bg.night{opacity:1}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101c19d9 0%,#101c1980 48%,#101c1920 100%),linear-gradient(0deg,#101c197d,transparent 60%)}@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09)}}.hero-content{position:relative;z-index:2;width:min(1150px,92%);margin:0 auto;padding:90px 0 170px}.search-panel{position:absolute;z-index:5;bottom:0;left:50%;transform:translate(-50%,35%);width:min(1100px,92%);background:#fffdf7;color:var(--ink);border-radius:18px;box-shadow:0 15px 55px #101c1930;padding:20px}.field{width:100%;border:1px solid #d9d3c7;border-radius:10px;padding:11px 12px;background:white;color:#493b30;min-width:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 19px;border-radius:999px;font-weight:800;transition:.2s}.btn-primary{background:var(--brand);color:white}.btn-primary:hover{background:#244735;transform:translateY(-1px)}.btn-fire{background:var(--accent);color:#fff}.btn-outline{border:1px solid #bdb5a8;color:var(--brand)}.section{padding:90px max(4vw,20px);max-width:1400px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.17em;font-size:11px;font-weight:800;color:var(--accentDark)}.section-title{font:600 clamp(2rem,4vw,3.4rem) Fraunces,Georgia,serif;line-height:1.08;color:var(--brand)}.muted{color:#74685c}.photo-band{min-height:430px;background-size:cover;background-position:center;display:flex;align-items:center;color:white;position:relative}.photo-band:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101c19a8,transparent)}.photo-band blockquote{position:relative;max-width:700px;padding:70px 8%;font:600 clamp(2rem,4vw,3.5rem) Fraunces,serif}.card{background:#fffdf7;border:1px solid #e9e3d7;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #493b3009}.card-pad{padding:22px}.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:12px}.gallery-grid figure{margin:0;position:relative;overflow:hidden;border-radius:14px;cursor:pointer;background:#ddd}.gallery-grid figure:nth-child(5n+1){grid-row:span 2}.gallery-grid figure:nth-child(7n+2){grid-column:span 2}.gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.gallery-grid figure:hover img{transform:scale(1.06)}.gallery-grid figcaption{position:absolute;bottom:0;left:0;right:0;color:white;padding:25px 12px 10px;background:linear-gradient(transparent,#0009);font-size:12px}.filter.active{background:var(--brand);color:white}.night-section{background:var(--night);color:#f7f1e7}.night-section .section-title{color:#f7f1e7}.modal-wrap{position:fixed;inset:0;background:#101b1acc;z-index:100;display:none;align-items:center;justify-content:center;padding:14px}.modal-wrap.open{display:flex}.modal{background:#fffdf7;border-radius:20px;width:min(760px,100%);max-height:92vh;overflow:auto;padding:24px;position:relative}.close{position:absolute;right:15px;top:13px;border:0;background:#eee8dc;border-radius:50%;width:36px;height:36px;font-size:22px}.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#172638;color:white;padding:12px 18px;border-radius:99px;z-index:150;display:none;max-width:90%;text-align:center}.toast.show{display:block}.bottom-nav{display:none}.demo-bottom{background:#172638;color:white;text-align:center;padding:12px;font-size:11px}.lightbox-img{max-width:90vw;max-height:75vh;object-fit:contain}.reveal{opacity:1;transform:none}@media(min-width:700px){.search-grid{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:10px;align-items:end}.units-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.three-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}}@media(max-width:699px){.hero-content{padding:70px 0 230px}.search-panel{transform:translate(-50%,20%);padding:14px}.search-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.search-grid .wide{grid-column:span 2}.section{padding:65px 18px}.gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:145px}.gallery-grid figure:nth-child(7n+2){grid-column:span 1}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fffdf7ed;backdrop-filter:blur(12px);z-index:70;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -5px 22px #17263816}.bottom-nav a{font-size:10px;text-decoration:none;color:var(--brand);font-weight:800}.demo-bottom{padding-bottom:75px}.site-header{top:34px}.desktop-nav{display:none!important}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Layout refinement: keep the hero search panel in normal flow so it never
+   collides with the first section or gets clipped on small screens. */
+html { scroll-padding-top: 104px; }
+body { overflow-x: hidden; }
+.demo-top { min-height: 35px; display:flex; align-items:center; justify-content:center; line-height:1.35; }
+.site-header { top: 35px; z-index: 90; }
+.site-header > div { min-height: 72px; gap: 14px; }
+.nav-link { display:inline-flex; align-items:center; gap:8px; padding:10px 13px; border-radius:999px; color:#315b43; text-decoration:none; transition:background .22s ease,color .22s ease,transform .22s ease; }
+.nav-link svg, .bottom-link svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:0 0 auto; }
+.nav-link:hover, .nav-link.active { background:#dce8d9; color:#244735; transform:translateY(-1px); }
+.hero { display:flex; flex-direction:column; align-items:stretch; justify-content:flex-end; min-height:clamp(620px,88svh,900px); padding:0 0 0; overflow:visible; }
+.hero:after { pointer-events:none; }
+.hero-bg { z-index:0; }
+.hero-content { z-index:2; width:min(1150px,92%); padding:clamp(100px,15vh,170px) 0 52px; margin:auto; }
+.search-panel { position:relative; left:auto; bottom:auto; transform:none; margin:0 auto -52px; width:min(1100px,92%); z-index:8; }
+#about { padding-top:125px; }
+.field { min-height:46px; font-size:16px; line-height:1.25; }
+input[type="date"], input[type="time"], input[type="number"], select { max-width:100%; min-width:0; }
+input[type="date"] { display:block; width:100%; appearance:auto; -webkit-appearance:auto; }
+label { min-width:0; }
+.search-grid > label { display:block; min-width:0; }
+.modal-wrap { z-index:220; overflow-y:auto; overscroll-behavior:contain; align-items:center; }
+.modal { width:min(760px,100%); max-height:min(92dvh,900px); overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; padding:clamp(18px,3vw,28px); padding-top:52px; }
+.modal .grid { min-width:0; }
+.modal label { display:block; min-width:0; }
+.modal .field { width:100%; min-width:0; }
+.modal .close { position:sticky; float:right; margin-top:-40px; margin-right:-7px; top:8px; z-index:5; }
+#stepOne, #stepTwo, #voucherView { clear:both; }
+#stepOne .grid { align-items:start; }
+#priceBreakdown { overflow-wrap:anywhere; }
+#lightbox { z-index:230; }
+.toast { z-index:260; }
+.bottom-nav { z-index:100; display:none; }
+@media (min-width:700px) {
+  .hero { min-height:clamp(650px,88svh,900px); }
+  .search-grid { grid-template-columns:repeat(5,minmax(0,1fr)) auto; }
+  .site-header > div { max-width:1280px; }
+}
+@media (max-width:699px) {
+  html { scroll-padding-top:84px; }
+  .site-header > div { min-height:64px; padding-left:14px; padding-right:14px; gap:8px; }
+  .site-header a.font-serif { font-size:17px; line-height:1.05; max-width:145px; }
+  #language { font-size:12px; padding:8px 6px; }
+  #themeToggle { width:38px; height:38px; }
+  .hero { min-height:auto; padding-bottom:0; }
+  .hero-content { width:88%; padding:100px 0 42px; }
+  .hero-content h1 { font-size:clamp(2.8rem,13vw,4.5rem); }
+  .search-panel { width:calc(100% - 28px); margin:0 auto -42px; padding:15px; border-radius:16px; }
+  .search-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .search-grid > label { font-size:11px; }
+  .search-grid .wide { grid-column:1/-1; }
+  #about { padding-top:100px; }
+  .section { padding-left:18px; padding-right:18px; }
+  .modal-wrap { align-items:flex-start; padding:10px; }
+  .modal { width:100%; max-height:calc(100dvh - 20px); border-radius:18px; padding:48px 16px 18px; }
+  .modal .close { top:7px; margin-top:-39px; margin-right:-5px; }
+  .modal .grid.sm\:grid-cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .modal .field { padding:10px 9px; }
+  .bottom-nav { display:flex; position:fixed; bottom:0; left:0; right:0; min-height:66px; padding:7px 5px calc(7px + env(safe-area-inset-bottom)); background:rgba(255,253,247,.96); backdrop-filter:blur(16px); border-top:1px solid #e7e0d4; box-shadow:0 -8px 28px #17263812; justify-content:space-around; align-items:center; gap:2px; }
+  .bottom-link { position:relative; display:flex; flex:1; min-width:0; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:7px 2px; color:#74685c; text-decoration:none; font-size:10px; font-weight:800; border-radius:13px; transition:color .2s ease,background .2s ease,transform .2s ease; }
+  .bottom-link svg { width:20px; height:20px; }
+  .bottom-link.active { color:#244735; background:#dce8d9; transform:translateY(-2px); }
+  .bottom-link.book-link { color:#fff; background:#315b43; border-radius:14px; }
+  .bottom-link.book-link.active { background:#244735; }
+  .demo-bottom { padding-bottom:90px; }
+  .toast { bottom:calc(78px + env(safe-area-inset-bottom)); border-radius:14px; width:max-content; max-width:calc(100% - 28px); }
+  .lightbox-img { max-width:88vw; max-height:68dvh; }
+}
+@media (max-width:380px) {
+  .site-header a.font-serif { max-width:112px; font-size:15px; }
+  .site-header > div { gap:5px; }
+  .search-grid { gap:8px; }
+  .modal .grid.sm\:grid-cols-2 { grid-template-columns:minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-link, .bottom-link, .btn, .card { transition:transform .24s ease,box-shadow .24s ease,background .24s ease,color .24s ease; }
+  .card:hover { transform:translateY(-3px); box-shadow:0 14px 34px #493b3012; }
+}
+
+
+/* Image safety net: failed remote photos keep their layout instead of leaving holes. */
+.image-fallback-bg{background-image:linear-gradient(135deg,#263f34 0%,#54735a 48%,#b5a987 100%)!important;}
+.photo-band.image-fallback-bg{background-image:linear-gradient(115deg,#20392f,#71856a 58%,#b7a987)!important;}
+img.image-fallback{object-fit:cover;background:#e5e3d7;}
+
+</style>
+<!-- Replace og:url and og:image when the live website is published. -->
+<!-- OWNER PHOTO SHOT LIST: (1) Kinabalu sunrise from balcony (2) sea of clouds at dawn (3) chalet exterior (4) chalet interior/kitchenette (5) garden in flower (6) tents in morning mist (7) campfire at night (8) stars (9) BBQ group (10) café corner (11) dormitory (12) running water/jungle spot (13) entrance/road (14) drone-wide property. -->
 </head>
-<body class="bg-bg">
-  <div class="sticky top-0 z-50">
-  <div class="demo-banner">DEMO ONLY: Sample design preview crafted for Highland Homestay Kundasang by @_HSTUDIO24. No real payments are accepted here.</div>
-  <header id="siteHeader" class="bg-white/95 backdrop-blur border-b border-emerald-950/10">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-      <a href="#home" class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 shrink-0 rounded-full bg-brand text-white grid place-items-center serif text-xl">H</div>
-        <div class="min-w-0"><div class="font-semibold text-xs sm:text-sm leading-tight" id="brandName">Highland Homestay Kundasang</div><div class="hidden sm:block text-[10px] uppercase tracking-[.2em] text-inkSoft">Mountain balcony retreat</div></div>
-      </a>
-      <nav class="hidden lg:flex items-center gap-6 text-sm text-inkSoft"><a href="#rooms">Stay</a><a href="#gallery">Gallery</a><a href="#availability">Availability</a><a href="#offers">Offers</a><a href="#facilities">Facilities</a></nav>
-      <div class="flex items-center gap-2 shrink-0"><select id="languageSelect" class="field !w-auto !py-2 text-xs" aria-label="Language"><option value="en">EN</option><option value="bm">BM</option><option value="zh">中文</option></select><button class="btn btn-primary !py-2 !px-3 text-xs whitespace-nowrap" onclick="openBooking()">Book now</button></div>
-    </div>
-  </header>
+<body>
+<div class="demo-top" id="demoTop"></div>
+<header class="site-header" id="header">
+ <div class="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between">
+  <a href="#home" class="font-serif text-xl font-bold text-brand">Konunukan <span class="text-accent">Gardenstay</span></a>
+  <nav class="desktop-nav flex items-center gap-2 text-sm font-bold" aria-label="Main navigation">
+   <a class="nav-link" href="#stay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span>Stay</span></a>
+   <a class="nav-link" href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>Gallery</span></a>
+   <a class="nav-link" href="#availability"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Dates</span></a>
+   <a class="nav-link" href="#nearby"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Explore</span></a>
+  </nav>
+  <div class="flex gap-2 items-center"><select id="language" class="field !w-auto !py-2" aria-label="Language"><option value="en">EN</option><option value="bm">BM</option><option value="zh">中文</option></select><button id="themeToggle" class="btn btn-outline !p-2" aria-label="Toggle day and night">☾</button><button class="btn btn-primary !py-2 !px-4" onclick="openBooking()">Book</button></div>
+ </div>
+</header>
+<main id="home">
+<section class="hero" id="hero">
+ <div class="hero-bg day" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=2200&q=85&auto=format&fit=crop')"></div>
+ <div class="hero-bg night"></div>
+ <div class="hero-content">
+  <p class="uppercase tracking-[.25em] text-xs font-extrabold text-orange-200 mb-5">A garden in the Borneo clouds</p>
+  <h1 class="font-serif text-5xl md:text-7xl max-w-3xl leading-[1.02] mb-6">Wake up above<br>the clouds.</h1>
+  <p class="text-lg md:text-xl max-w-xl text-white/90 mb-7">Garden mornings. Campfire nights. Find your quiet corner beneath Mount Kinabalu.</p>
+  <a href="#stay" class="btn btn-fire">Explore the stay <span>↗</span></a>
+ </div>
+ <div class="search-panel">
+  <div class="search-grid">
+   <label class="text-xs font-bold">Check-in<input id="quickIn" type="date" class="field mt-1"></label>
+   <label class="text-xs font-bold">Check-out<input id="quickOut" type="date" class="field mt-1"></label>
+   <label class="text-xs font-bold">Adults<input id="quickAdults" type="number" min="1" value="2" class="field mt-1"></label>
+   <label class="text-xs font-bold">Children<input id="quickChildren" type="number" min="0" value="0" class="field mt-1"></label>
+   <label class="text-xs font-bold">Stay type<select id="quickType" class="field mt-1"><option value="chalet">Chalet</option><option value="dorm">Dorm</option><option value="camp">Camping</option></select></label>
+   <button class="btn btn-primary wide" onclick="quickSearch()">Check dates</button>
   </div>
+  <div id="quickStatus" class="text-sm mt-2 muted" aria-live="polite">Choose your dates to begin.</div>
+ </div>
+</section>
 
-  <main id="home">
-    <section class="hero min-h-[620px] flex items-center text-white">
-      <div class="max-w-7xl mx-auto w-full px-5 py-20">
-        <div class="max-w-2xl">
-          <p class="uppercase tracking-[.28em] text-xs text-amber-200 mb-5">A slower stay above the clouds</p>
-          <h1 class="serif text-6xl md:text-8xl leading-[.9] mb-6">Wake up to<br><em>Mount Kinabalu.</em></h1>
-          <p class="text-white/85 max-w-lg leading-7 mb-8">A modern highland retreat with open balcony views, comfortable suites and the cool mountain air of Kundasang, Sabah.</p>
-          <a href="#rooms" class="btn bg-accent text-bgDeep inline-block">Explore rooms <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
+<section class="section pt-36" id="about">
+ <div class="grid md:grid-cols-2 gap-12 items-center">
+  <div><p class="eyebrow">A slower kind of highland escape</p><h2 class="section-title mt-3 mb-5">An English-style garden in the Borneo clouds.</h2>
+   <p class="leading-7 muted">Set within former secondary jungle, this secluded garden was once cultivated with Arabica coffee and temperate vegetables. Today, it is imagined as a peaceful highland hideaway: misty mornings, mountain light, the sound of jungle and running water, and a campfire after dark.</p>
+   <p class="leading-7 muted mt-4">Take in the cool air, wander the garden, share a barbecue, or simply watch the clouds move around the mountains.</p>
+  </div>
+  <img class="rounded-2xl w-full h-[420px] object-cover" loading="lazy" width="900" height="700" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000&q=80&auto=format&fit=crop" alt="Misty mountain landscape and green highland garden / Pemandangan gunung berkabus / 雾气环绕的山景">
+ </div>
+</section>
+<div class="photo-band" style="background-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1800&q=80&auto=format&fit=crop')"><blockquote>“A place to listen to the forest, breathe in the cool air, and let the day slow down.”</blockquote></div>
 
-    <section class="max-w-6xl mx-auto px-4 -mt-12 relative z-10">
-      <div class="glass rounded-3xl shadow-xl p-5 md:p-7">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4"><div><p class="text-xs uppercase tracking-widest text-brand font-bold">Plan your stay</p><h2 class="serif text-3xl">Find your mountain escape</h2></div><span class="text-xs text-inkSoft">Live booking is disabled · Demo preview</span></div>
-        <form id="quickSearch" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
-          <label class="text-xs font-semibold">Check-in<input id="quickIn" type="date" class="field mt-2" required></label>
-          <label class="text-xs font-semibold">Check-out<input id="quickOut" type="date" class="field mt-2" required></label>
-          <label class="text-xs font-semibold">Adults<select id="quickAdults" class="field mt-2"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-          <label class="text-xs font-semibold">Children<select id="quickChildren" class="field mt-2"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-          <button class="btn btn-primary w-full" type="submit">Check availability</button>
-        </form>
-        <div id="searchStatus" class="hidden mt-4 rounded-xl bg-brandLight p-3 text-sm flex items-center justify-between"><span id="searchStatusText"></span><button onclick="resetSearch()" class="underline font-semibold">Reset</button></div>
-      </div>
-    </section>
+<section class="section" id="stay">
+ <p class="eyebrow">Find your place to rest</p><h2 class="section-title mt-3 mb-3">Stay your way.</h2><p class="muted mb-8">Rates below are sample placeholders for this demo and must be confirmed by the owner.</p>
+ <div class="flex flex-wrap gap-2 mb-6"><button class="btn btn-primary rateTab" data-rate="saver" onclick="setRate('saver')">Direct Saver</button><button class="btn btn-outline rateTab" data-rate="flex" onclick="setRate('flex')">Flexible +15%</button></div>
+ <div class="units-grid">
+  <article class="card"><img loading="lazy" width="700" height="420" class="w-full h-52 object-cover" src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=900&q=80&auto=format&fit=crop" alt="Garden chalet exterior / Chalet taman / 花园木屋"><div class="card-pad"><p class="eyebrow">8 semi-detached units</p><h3 class="font-serif text-2xl text-brand mt-2">Studio Chalet</h3><p class="muted my-3">Living room, kitchenette, TV, bathroom and balcony with a mountain-view possibility. Sample capacity: typically 4–6 guests.</p><div class="font-extrabold text-xl" id="chaletPrice">RM 280 <small class="text-sm font-normal">sample / night</small></div><button class="btn btn-primary mt-4 w-full" onclick="openBooking('chalet')">Book a chalet</button></div></article>
+  <article class="card"><img loading="lazy" width="700" height="420" class="w-full h-52 object-cover" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900&q=80&auto=format&fit=crop" alt="Shared dormitory room / Dormitori / 宿舍"><div class="card-pad"><p class="eyebrow">Shared accommodation</p><h3 class="font-serif text-2xl text-brand mt-2">Dormitory Bed</h3><p class="muted my-3">A practical shared stay for friends, groups and independent travellers. Facilities and bed count are sample details.</p><div class="font-extrabold text-xl" id="dormPrice">RM 55 <small class="text-sm font-normal">sample / person / night</small></div><button class="btn btn-primary mt-4 w-full" onclick="openBooking('dorm')">Book dorm beds</button></div></article>
+  <article class="card"><img loading="lazy" width="700" height="420" class="w-full h-52 object-cover" src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=900&q=80&auto=format&fit=crop" alt="Camping tents under trees / Tapak perkhemahan / 树林中的帐篷"><div class="card-pad"><p class="eyebrow">Bring your tent or rent one</p><h3 class="font-serif text-2xl text-brand mt-2">Camping Ground</h3><p class="muted my-3">Open-air camping with shared kitchen, shower and toilet blocks. Tent availability and facilities need owner confirmation.</p><div class="font-extrabold text-xl">RM 25 <small class="text-sm font-normal">sample / adult / night</small></div><button class="btn btn-primary mt-4 w-full" onclick="openBooking('camp')">Book camping</button></div></article>
+ </div>
+ <div class="card p-5 mt-6 text-sm"><b>Rate conditions (sample):</b> Direct Saver requires full payment, is non-refundable and includes one free date change with at least 7 days’ notice. Flexible / Instant Priority adds 15% and allows date change or cancellation up to 48 hours before check-in. Terms require owner confirmation.</div>
+</section>
 
-    <section id="rooms" class="max-w-7xl mx-auto px-4 py-20">
-      <div class="flex flex-wrap justify-between items-end gap-4 mb-8 reveal"><div><p class="text-xs uppercase tracking-[.22em] text-brand font-bold">Stay your way</p><h2 class="serif text-5xl">Rooms & suites</h2><p class="text-inkSoft mt-2">Comfortable spaces made for a refreshing highland break.</p></div><div class="flex gap-2 flex-wrap"><button class="tab active" data-cap="all">All rooms</button><button class="tab" data-cap="3">2–3 guests</button><button class="tab" data-cap="4">4 guests</button><button class="tab" data-cap="5">5 guests</button></div></div>
-      <div id="roomGrid" class="grid md:grid-cols-3 gap-6">
-        <article class="card room-card" data-id="double"><img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" alt="Comfortable double room"><div class="p-5"><div class="flex justify-between gap-2"><h3 class="serif text-3xl">Double / Comfort Triple</h3><span class="text-xs bg-brandLight text-brand rounded-full px-3 py-1 h-fit">2–3 Pax</span></div><p class="text-sm text-inkSoft mt-2">Hill / landmark view · Private bathroom · Kettle · Outdoor dining area</p><div class="mt-5 flex justify-between items-center"><div><strong class="text-2xl">RM 165</strong><span class="text-xs text-inkSoft"> / night</span></div><button class="btn btn-outline !py-2" onclick="showUnit('double')">Details</button></div></div></article>
-        <article class="card room-card" data-id="family"><img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Family suite"><div class="p-5"><div class="flex justify-between gap-2"><h3 class="serif text-3xl">Family Suite</h3><span class="text-xs bg-brandLight text-brand rounded-full px-3 py-1 h-fit">4 Pax</span></div><p class="text-sm text-inkSoft mt-2">2 Queen beds / sofa bed · Direct Mount Kinabalu view</p><div class="mt-5 flex justify-between items-center"><div><strong class="text-2xl">RM 240</strong><span class="text-xs text-inkSoft"> / night</span></div><button class="btn btn-outline !py-2" onclick="showUnit('family')">Details</button></div></div></article>
-        <article class="card room-card" data-id="king"><img class="w-full h-56 object-cover" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80" alt="Spacious mountain view suite"><div class="p-5"><div class="flex justify-between gap-2"><h3 class="serif text-3xl">King Suite · Mountain View</h3><span class="text-xs bg-brandLight text-brand rounded-full px-3 py-1 h-fit">5 Pax</span></div><p class="text-sm text-inkSoft mt-2">2 King beds · 441 sq ft · Large windows / balcony facing Mount Kinabalu</p><div class="mt-5 flex justify-between items-center"><div><strong class="text-2xl">RM 320</strong><span class="text-xs text-inkSoft"> / night</span></div><button class="btn btn-outline !py-2" onclick="showUnit('king')">Details</button></div></div></article>
-      </div>
-      <div class="mt-8 rounded-2xl bg-white border border-emerald-900/10 p-5 flex flex-wrap justify-between items-center gap-4"><div><h3 class="font-semibold">Choose your rate</h3><p class="text-sm text-inkSoft">Direct Saver: full payment, non-refundable, one date change with 7 days' notice. Flexible: +15%, free date change/cancellation up to 48 hours before check-in.</p></div><div class="flex gap-2"><button class="tab active" id="saverToggle" onclick="setTier('saver')">Saver</button><button class="tab" id="flexToggle" onclick="setTier('flex')">Flexible +15%</button></div></div>
-    </section>
+<section class="night-section">
+ <div class="section">
+  <p class="eyebrow text-orange-300">Camp & garden life</p><h2 class="section-title mt-3 mb-8">The little moments make the trip.</h2>
+  <div class="three-grid">
+   <div><img loading="lazy" width="600" height="400" class="rounded-xl h-52 w-full object-cover" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&q=80&auto=format&fit=crop" alt="Morning coffee"><h3 class="font-serif text-2xl mt-4">Sunrise coffee</h3><p class="text-white/70 mt-2">Ease into the morning with a warm cup and a garden view.</p></div>
+   <div><img loading="lazy" width="600" height="400" class="rounded-xl h-52 w-full object-cover" src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=700&q=80&auto=format&fit=crop" alt="Campfire at night"><h3 class="font-serif text-2xl mt-4">Bonfire nights</h3><p class="text-white/70 mt-2">Gather around the designated fire area when the air turns cool.</p></div>
+   <div><img loading="lazy" width="600" height="400" class="rounded-xl h-52 w-full object-cover" src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=700&q=80&auto=format&fit=crop" alt="Nature and flowing water"><h3 class="font-serif text-2xl mt-4">Garden wander</h3><p class="text-white/70 mt-2">Take a gentle walk, listen for running water and enjoy the highland air.</p></div>
+  </div>
+ </div>
+</section>
 
-    <section id="gallery" class="bg-white py-20">
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="reveal mb-8"><p class="text-xs uppercase tracking-[.22em] text-brand font-bold">A glimpse of Kundasang</p><h2 class="serif text-5xl">The highland feeling</h2><p class="text-inkSoft mt-2">Illustrative inspiration photos for this website demo.</p></div>
-        <div class="flex gap-2 overflow-x-auto pb-4 mb-4"><button class="filter active" data-filter="all">All Photos</button><button class="filter" data-filter="view">Kinabalu Balcony View</button><button class="filter" data-filter="room">Rooms & Suites</button><button class="filter" data-filter="facility">Exterior & Facilities</button></div>
-        <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <img class="gallery-img rounded-2xl" data-cat="view" data-caption="Mountain-facing balcony inspiration" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Mountain view">
-          <img class="gallery-img rounded-2xl" data-cat="room" data-caption="Bright suite with large windows" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80" alt="Suite interior">
-          <img class="gallery-img rounded-2xl" data-cat="facility" data-caption="Woodland retreat exterior inspiration" src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=800&q=80" alt="Lodge exterior">
-          <img class="gallery-img rounded-2xl" data-cat="view" data-caption="Cool morning mountain atmosphere" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Mountain landscape">
-          <img class="gallery-img rounded-2xl" data-cat="room" data-caption="Calm and cosy bedroom" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80" alt="Bedroom">
-          <img class="gallery-img rounded-2xl" data-cat="facility" data-caption="Outdoor shared space inspiration" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Shared living space">
-          <img class="gallery-img rounded-2xl" data-cat="view" data-caption="Highland landscape" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80" alt="Highland landscape">
-          <img class="gallery-img rounded-2xl" data-cat="facility" data-caption="Warm timber architecture inspiration" src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80" alt="Timber lodge">
-        </div>
-      </div>
-    </section>
+<section class="section" id="gallery">
+ <p class="eyebrow">A glimpse of the highlands</p><h2 class="section-title mt-3 mb-6">Garden, mountain & camp.</h2>
+ <div class="flex flex-wrap gap-2 mb-6" id="galleryFilters">
+  <button class="btn btn-primary filter" data-filter="all">All Photos</button><button class="btn btn-outline filter" data-filter="view">Kinabalu Views</button><button class="btn btn-outline filter" data-filter="chalet">Chalets</button><button class="btn btn-outline filter" data-filter="garden">Garden</button><button class="btn btn-outline filter" data-filter="camp">Camping & Nights</button><button class="btn btn-outline filter" data-filter="bbq">BBQ & Café</button>
+ </div>
+ <div class="gallery-grid" id="galleryGrid">
+  <figure data-cat="view"><img loading="lazy" width="700" height="500" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=80&auto=format&fit=crop" alt="Mountain sunrise / Matahari terbit / 山间日出"><figcaption>Mountain mornings</figcaption></figure>
+  <figure data-cat="chalet"><img loading="lazy" width="700" height="500" src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=900&q=80&auto=format&fit=crop" alt="Woodland chalet / Chalet / 木屋"><figcaption>Garden chalet</figcaption></figure>
+  <figure data-cat="garden"><img loading="lazy" width="700" height="500" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900&q=80&auto=format&fit=crop" alt="Green forest garden / Taman hijau / 绿色森林"><figcaption>Forest garden</figcaption></figure>
+  <figure data-cat="camp"><img loading="lazy" width="700" height="500" src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=900&q=80&auto=format&fit=crop" alt="Camping tents / Khemah / 帐篷"><figcaption>Camping nights</figcaption></figure>
+  <figure data-cat="bbq"><img loading="lazy" width="700" height="500" src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=900&q=80&auto=format&fit=crop" alt="Outdoor barbecue / Barbeku / 户外烧烤"><figcaption>BBQ moments</figcaption></figure>
+  <figure data-cat="view"><img loading="lazy" width="700" height="500" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=80&auto=format&fit=crop" alt="Mountain range / Banjaran gunung / 山脉"><figcaption>Highland horizons</figcaption></figure>
+  <figure data-cat="camp"><img loading="lazy" width="700" height="500" src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?w=900&q=80&auto=format&fit=crop" alt="Tent in nature / Khemah di alam / 自然中的帐篷"><figcaption>Under the stars</figcaption></figure>
+  <figure data-cat="garden"><img loading="lazy" width="700" height="500" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900&q=80&auto=format&fit=crop" alt="Garden plants / Tanaman taman / 花园植物"><figcaption>Garden details</figcaption></figure>
+ </div>
+ <p class="text-xs muted mt-4">Illustrative licensed-placeholder imagery for this demo. Replace with owner-provided photos (with permission) before launch.</p>
+</section>
 
-    <section id="availability" class="max-w-7xl mx-auto px-4 py-20">
-      <div class="mb-8 reveal"><p class="text-xs uppercase tracking-[.22em] text-brand font-bold">Plan ahead</p><h2 class="serif text-5xl">Availability calendar</h2><p class="text-inkSoft mt-2">Demo availability only. Confirm actual dates with the property before payment.</p></div>
-      <div class="card p-5 md:p-7">
-        <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><select id="calendarUnit" class="field max-w-xs"><option value="double">Double / Comfort Triple</option><option value="family">Family Suite</option><option value="king">King Suite · Mountain View</option></select><div class="flex gap-2"><button class="btn btn-outline !py-2" onclick="shiftCalendar(-1)">←</button><button class="btn btn-outline !py-2" onclick="shiftCalendar(1)">→</button></div></div>
-        <div id="calendarMonths" class="grid md:grid-cols-2 gap-8"></div>
-        <div class="mt-6 flex flex-wrap gap-4 text-xs text-inkSoft"><span>🟩 Selected</span><span>▨ Demo booked</span><span>○ Today</span><span>Grey = unavailable / past</span></div>
-        <div class="mt-6 bg-bg rounded-2xl p-5 flex flex-wrap justify-between items-center gap-4"><div><p class="text-xs uppercase tracking-widest text-brand font-bold">Your selection</p><h3 id="calendarSummary" class="serif text-2xl">Choose check-in and check-out dates</h3><p id="calendarPrice" class="text-sm text-inkSoft mt-1">Select a range to estimate your stay.</p></div><div class="flex gap-2 flex-wrap"><button class="btn btn-outline" onclick="calendarEnquiry()">WhatsApp enquiry</button><button class="btn btn-primary" onclick="bookCalendarSelection()">Book selected dates</button></div></div>
-      </div>
-    </section>
+<section class="section bg-white/40" id="availability">
+ <p class="eyebrow">Plan your highland escape</p><h2 class="section-title mt-3">Availability calendar</h2><p class="muted mt-2 mb-6">Sample availability only — connect a real booking calendar before accepting reservations.</p>
+ <div class="card card-pad">
+  <div class="flex flex-wrap gap-3 items-end mb-5"><label class="text-sm font-bold">Unit / area<select id="calUnit" class="field mt-1"><option value="chalet">Chalet 1–8</option><option value="dorm">Dormitory</option><option value="camp">Camping ground</option></select></label><button class="btn btn-outline" onclick="renderCalendar(-1)">‹</button><b id="calMonth"></b><button class="btn btn-outline" onclick="renderCalendar(1)">›</button></div>
+  <div id="calendarGrid" class="grid grid-cols-7 gap-2 text-center text-sm"></div>
+  <div class="text-xs muted mt-4">Striped dates represent sample blocked dates. Select a check-in and check-out date in the booking form.</div>
+ </div>
+</section>
 
-    <section id="offers" class="bg-brand text-white py-20">
-      <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center"><div><p class="text-xs uppercase tracking-[.22em] text-amber-200 font-bold">A little extra value</p><h2 class="serif text-5xl md:text-6xl mt-3">Stay longer,<br>save more.</h2><p class="text-white/75 mt-4 max-w-lg">Automatic room-rate savings are calculated when you book. Only the single best discount applies.</p></div><div class="grid sm:grid-cols-2 gap-3"><div class="rounded-2xl bg-white/10 p-5"><p class="text-amber-200 text-xs uppercase tracking-widest">3+ nights</p><div class="serif text-5xl mt-2">5% off</div></div><div class="rounded-2xl bg-white/10 p-5"><p class="text-amber-200 text-xs uppercase tracking-widest">5+ nights</p><div class="serif text-5xl mt-2">10% off</div></div><div class="rounded-2xl bg-white/10 p-5 sm:col-span-2"><p class="text-amber-200 text-xs uppercase tracking-widest">Promo codes</p><p class="mt-2"><b>DIRECT10</b> · 10% off &nbsp; <b>WEEKDAY</b> · 12% off Sunday–Thursday nights.</p></div></div></div>
-    </section>
+<section class="section" id="offers">
+ <p class="eyebrow">A little extra value</p><h2 class="section-title mt-3 mb-5">Stay a little longer.</h2>
+ <div class="three-grid">
+  <div class="card card-pad"><h3 class="font-serif text-2xl text-brand">3+ nights</h3><p class="muted mt-2">Sample 5% off eligible stay or entrance fees.</p></div>
+  <div class="card card-pad"><h3 class="font-serif text-2xl text-brand">5+ nights</h3><p class="muted mt-2">Sample 10% off eligible stay or entrance fees.</p></div>
+  <div class="card card-pad"><h3 class="font-serif text-2xl text-brand">Promo codes</h3><p class="muted mt-2"><b>DIRECT10</b> sample 10% off · <b>WEEKDAY</b> sample 12% off Sun–Thu nights. Best eligible discount applies.</p></div>
+ </div>
+</section>
 
-    <section id="facilities" class="max-w-7xl mx-auto px-4 py-20">
-      <div class="grid lg:grid-cols-2 gap-12">
-        <div class="reveal"><p class="text-xs uppercase tracking-[.22em] text-brand font-bold">Thoughtful essentials</p><h2 class="serif text-5xl">Facilities & house notes</h2><div class="grid grid-cols-2 gap-3 mt-7"><div class="p-4 bg-white rounded-xl">⌁ Free WiFi</div><div class="p-4 bg-white rounded-xl">♨ Water heater</div><div class="p-4 bg-white rounded-xl">✦ Hairdryer</div><div class="p-4 bg-white rounded-xl">⌂ Shared kitchen</div><div class="p-4 bg-white rounded-xl">◫ Common living room</div><div class="p-4 bg-white rounded-xl">☼ Common balcony</div><div class="p-4 bg-white rounded-xl">♨ BBQ area</div><div class="p-4 bg-white rounded-xl">☕ Cool highland air</div></div></div>
-        <div class="bg-white rounded-3xl p-7 reveal"><h3 class="serif text-3xl">Before you arrive</h3><div class="mt-5 space-y-4 text-sm"><p><b>Check-in:</b> 3:00 PM &nbsp; · &nbsp; <b>Check-out:</b> 11:00 AM</p><p><b>Hill route & parking:</b> The road up to the homestay on Jalan Sinisian is quite steep (around 45 degrees), and the parking area is slightly sloped. Compact cars can go up carefully. Arriving before dark is recommended.</p><p><b>Shared spaces:</b> Please keep the kitchen and common living areas tidy and respect other guests.</p><p><b>Quiet enjoyment:</b> Be considerate of other guests, especially at night. No parties or excessive noise.</p></div></div>
-      </div>
-    </section>
+<section class="section" id="facilities">
+ <div class="grid md:grid-cols-2 gap-12">
+  <div><p class="eyebrow">Facilities</p><h2 class="section-title mt-3 mb-5">Room to breathe.</h2><ul class="space-y-3 muted list-disc pl-5"><li>8 semi-detached studio chalets (sample listing details)</li><li>Café and dormitory accommodation</li><li>Spacious camping ground and BBQ area</li><li>Common kitchen, shower and toilet blocks (sample; confirm)</li><li>Optional tent, sleeping bag, mat, firewood, BBQ, meals and guided walk add-ons (sample pricing to confirm)</li></ul></div>
+  <div><p class="eyebrow">Good to know</p><h2 class="section-title mt-3 mb-5">A few gentle ground rules.</h2><ul class="space-y-3 muted list-disc pl-5"><li>Respect quiet hours and fellow guests.</li><li>Campfires only in designated areas.</li><li>Leave no trace; take rubbish with you.</li><li>Please avoid loud music.</li><li>Food policy and other house rules must be confirmed by the owner.</li></ul></div>
+ </div>
+</section>
 
-    <section id="reviews" class="bg-white py-20"><div class="max-w-7xl mx-auto px-4"><div class="mb-8"><p class="text-xs uppercase tracking-[.22em] text-brand font-bold">Guest notes</p><h2 class="serif text-5xl">A stay to remember</h2><p class="text-xs text-inkSoft mt-2">Sample reviews for this demo — not verified guest testimonials.</p></div><div class="grid md:grid-cols-3 gap-5"><blockquote class="card p-6"><div class="text-amber-500">★★★★★</div><p class="serif text-2xl mt-3">“The mountain view made the morning feel special.”</p><p class="text-xs text-inkSoft mt-4">— Sample guest</p></blockquote><blockquote class="card p-6"><div class="text-amber-500">★★★★★</div><p class="serif text-2xl mt-3">“A cosy place to unwind after exploring Kundasang.”</p><p class="text-xs text-inkSoft mt-4">— Sample guest</p></blockquote><blockquote class="card p-6"><div class="text-amber-500">★★★★★</div><p class="serif text-2xl mt-3">“Loved having a shared kitchen and balcony.”</p><p class="text-xs text-inkSoft mt-4">— Sample guest</p></blockquote></div></div></section>
+<section class="section bg-white/40" id="nearby">
+ <p class="eyebrow">Explore Kundasang</p><h2 class="section-title mt-3 mb-5">Highland air, iconic places.</h2>
+ <div class="three-grid">
+  <div class="card card-pad"><b>Kinabalu National Park</b><p class="muted">Approx. 2 km · sample distance</p></div><div class="card card-pad"><b>Kundasang War Memorial</b><p class="muted">Approx. 8 km · sample distance</p></div><div class="card card-pad"><b>Desa Cattle Dairy Farm</b><p class="muted">Approx. 13 km · sample distance</p></div><div class="card card-pad"><b>Mount Kinabalu Golf Club</b><p class="muted">Approx. 16 km · sample distance</p></div><div class="card card-pad"><b>Mesilau Nature Park</b><p class="muted">Approx. 17 km · sample distance</p></div><div class="card card-pad"><b>Cool highland weather</b><p class="muted">Misty and cool; wet-season nights may approach 10°C (sample guidance).</p></div>
+ </div>
+ <div class="card card-pad mt-6"><b>Getting here</b><p class="muted mt-2">Kg. Tenompok (Jalan Tenompok), Bundu Tuhan, 89300 Kundasang, Ranau, Sabah. About 90 km / roughly 2 hours from Kota Kinabalu and about 8.8 km / 15 minutes from Kundasang town (sample distances). The final rural road may be narrow; arrive before dark where possible. Mobile data and Wi-Fi may be weak — download offline maps before travelling.</p>
+ <div class="flex flex-wrap gap-2 mt-4"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Konunukan+Garden+%26+Camping+Ground%2C+Jalan+Tenompok%2C+Bundu+Tuhan">Google Maps ↗</a><a class="btn btn-outline" target="_blank" rel="noopener" href="https://waze.com/ul?q=Konunukan%20Garden%20%26%20Camping%20Ground%2C%20Jalan%20Tenompok%2C%20Bundu%20Tuhan&navigate=yes">Waze ↗</a></div></div>
+</section>
+<section class="section" id="reviews"><p class="eyebrow">Kind words</p><h2 class="section-title mt-3">A place worth slowing down for.</h2><p class="text-xs muted mt-2 mb-5">Sample reviews for this demo — not real guest testimonials.</p><div class="three-grid"><div class="card card-pad">“A lovely idea for a quiet mountain escape.”<p class="muted mt-3 text-sm">— Sample guest</p></div><div class="card card-pad">“Cool air, greenery and time around the fire.”<p class="muted mt-3 text-sm">— Sample guest</p></div><div class="card card-pad">“A peaceful base for exploring Kundasang.”<p class="muted mt-3 text-sm">— Sample guest</p></div></div></section>
 
-    <section id="nearby" class="max-w-7xl mx-auto px-4 py-20"><div class="mb-8"><p class="text-xs uppercase tracking-[.22em] text-brand font-bold">Explore the highlands</p><h2 class="serif text-5xl">Around Kundasang</h2></div><div class="grid md:grid-cols-3 gap-5"><div class="card p-5"><h3 class="serif text-2xl">Kundasang War Memorial</h3><p class="text-sm text-inkSoft mt-2">A peaceful memorial garden and local landmark.</p></div><div class="card p-5"><h3 class="serif text-2xl">Desa Cattle Dairy Farm</h3><p class="text-sm text-inkSoft mt-2">Known for its mountain scenery and dairy farm experience.</p></div><div class="card p-5"><h3 class="serif text-2xl">Kinabalu Park</h3><p class="text-sm text-inkSoft mt-2">A gateway to the region's remarkable mountain biodiversity.</p></div></div><div class="mt-6 rounded-2xl bg-brandLight p-5 flex flex-wrap justify-between gap-3"><div><b>Local weather</b><p id="weatherText" class="text-sm text-inkSoft mt-1">Weather information is currently unavailable. Kundasang can be cool and misty; check a live forecast before travelling.</p></div><span class="text-3xl">☁</span></div></section>
+<section class="section text-center bgDeep text-white" style="background:#233d32">
+ <p class="eyebrow text-orange-200">Your highland hideaway awaits</p><h2 class="font-serif text-4xl md:text-5xl mt-3 mb-6">Garden mornings.<br>Campfire nights.</h2><button class="btn btn-fire" onclick="openBooking()">Check availability</button>
+</section>
+</main>
+<footer class="bg-[#172638] text-white px-6 py-12">
+ <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8"><div><h2 class="font-serif text-3xl">Konunukan Garden & Camping Ground</h2><p class="text-white/70 mt-3">Kg. Tenompok, Bundu Tuhan, 89300 Kundasang, Ranau, Sabah, Malaysia.</p><p class="text-white/70 mt-2">Postal: Peti Surat 295, Bundu Tuhan, 89307 Ranau (sample postal detail).</p></div><div><p class="font-bold">Contact & directions</p><p class="text-white/70 mt-2">+60 19-888 4359 (sample contact; WhatsApp capability to confirm)</p><a class="underline mt-3 inline-block" href="https://wa.me/60198884359" target="_blank" rel="noopener">WhatsApp enquiry ↗</a><p class="text-xs text-white/50 mt-4">Group booking email: sample / confirm with owner.</p></div></div>
+ <p class="text-center text-xs text-white/50 mt-10">© Demo preview · @_HSTUDIO24</p>
+</footer>
+<div class="demo-bottom" id="demoBottom"></div>
+<nav class="bottom-nav" aria-label="Quick navigation">
+ <a class="bottom-link active" href="#stay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span>Stay</span></a>
+ <a class="bottom-link" href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>Gallery</span></a>
+ <a class="bottom-link" href="#availability"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Dates</span></a>
+ <a class="bottom-link" href="#nearby"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Explore</span></a>
+ <a class="bottom-link book-link" href="#" onclick="openBooking();return false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17l-7-4-7 4z"/><path d="M9 9h6M9 12h6"/></svg><span>Book</span></a>
+</nav>
+<div id="toast" class="toast" role="status"></div>
 
-    <section class="bg-bgDeep text-white py-16"><div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center"><div><p class="text-xs uppercase tracking-[.2em] text-amber-200">Find us in Kundasang</p><h2 class="serif text-5xl mt-2">Your highland hideaway.</h2><p class="text-white/70 mt-4">Jalan Sinisian, Pekan Kundasang, 89300 Kundasang, Sabah, Malaysia<br>Approximately 1.3 km from Kundasang Cabbage Roundabout / Kundasang War Memorial.</p></div><div class="flex flex-wrap gap-3"><a id="mapsLink" class="btn bg-white text-brand" target="_blank" rel="noopener">Google Maps ↗</a><a id="wazeLink" class="btn border border-white/50 text-white" target="_blank" rel="noopener">Open Waze ↗</a><a id="whatsappLink" class="btn bg-accent text-bgDeep" target="_blank" rel="noopener">WhatsApp us ↗</a></div></div></section>
-  </main>
+<!-- Booking flow -->
+<div class="modal-wrap" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+ <div class="modal">
+  <button class="close" onclick="closeModal('bookingModal')" aria-label="Close">×</button>
+  <div id="stepOne">
+   <p class="eyebrow">Direct booking demo · Step 1 of 2</p><h2 class="section-title text-3xl mt-2 mb-5" id="bookingTitle">Plan your stay</h2>
+   <div class="grid sm:grid-cols-2 gap-3">
+    <label class="text-sm font-bold">Stay type<select id="bookType" class="field mt-1" onchange="updateBookingFields()"><option value="chalet">Studio Chalet</option><option value="dorm">Dormitory bed</option><option value="camp">Camping ground</option></select></label>
+    <label class="text-sm font-bold">Rate plan<select id="ratePlan" class="field mt-1" onchange="calculate()"><option value="saver">Direct Saver</option><option value="flex">Flexible / Priority (+15%)</option></select></label>
+    <label class="text-sm font-bold">Check-in<input id="bookIn" type="date" class="field mt-1" required></label>
+    <label class="text-sm font-bold">Check-out<input id="bookOut" type="date" class="field mt-1" required></label>
+    <label class="text-sm font-bold" id="unitsLabel">Number of chalets<input id="units" type="number" min="1" value="1" class="field mt-1" oninput="calculate()"></label>
+    <label class="text-sm font-bold" id="adultsLabel">Adults<input id="adults" type="number" min="1" value="2" class="field mt-1" oninput="calculate()"></label>
+    <label class="text-sm font-bold" id="childrenLabel">Children<input id="children" type="number" min="0" value="0" class="field mt-1" oninput="calculate()"></label>
+    <label class="text-sm font-bold hidden" id="campTeenLabel">Campers age 13+<input id="campTeen" type="number" min="0" value="2" class="field mt-1" oninput="calculate()"></label>
+    <label class="text-sm font-bold hidden" id="campChildLabel">Campers age 7–12<input id="campChild" type="number" min="0" value="0" class="field mt-1" oninput="calculate()"></label>
+    <label class="text-sm font-bold hidden" id="campUnderLabel">Campers under 7<input id="campUnder" type="number" min="0" value="0" class="field mt-1" oninput="calculate()"></label>
+    <label class="text-sm font-bold hidden" id="tentLabel">Number of tents<input id="tents" type="number" min="0" value="1" class="field mt-1" oninput="calculate()"></label>
+    <label class="text-sm font-bold sm:col-span-2">Promo code<input id="promo" class="field mt-1" placeholder="DIRECT10 or WEEKDAY" oninput="calculate()"></label>
+   </div>
+   <div id="capacityNotice" class="text-sm text-orange-800 mt-3"></div>
+   <div class="card card-pad mt-4"><div id="priceBreakdown" class="text-sm space-y-2"></div></div>
+   <p class="text-xs muted mt-3">Sample rates and availability only. Check-in from 2:00 PM and check-out by 12:00 PM (sample; confirm).</p>
+   <button class="btn btn-primary w-full mt-5" onclick="goStepTwo()">Continue to demo payment →</button>
+  </div>
+  <div id="stepTwo" class="hidden">
+   <p class="eyebrow">Demo payment · Step 2 of 2</p><h2 class="section-title text-3xl mt-2 mb-3">Transfer preview</h2>
+   <div class="rounded-xl bg-orange-50 border border-orange-200 p-4 mb-4"><b id="modeNotice">DEMO ONLY — no real payment</b><p class="text-sm mt-1">This preview does not accept or verify payments. Never transfer money using this demo.</p></div>
+   <div class="card card-pad"><p class="text-sm font-bold">Sample bank details</p><p class="text-lg font-extrabold mt-2" id="bankAccountNumber"></p><button class="btn btn-outline mt-3" onclick="copyAccount()">Copy account digits</button></div>
+   <label class="block text-sm font-bold mt-4">Upload receipt screenshot (optional demo preview)<input id="receipt" type="file" accept="image/png,image/jpeg,image/webp" class="field mt-2" onchange="previewReceipt(event)"></label>
+   <div class="flex items-center gap-3 mt-3"><img id="receiptPreview" class="hidden w-24 h-24 object-cover rounded-lg" alt="Receipt preview"><span id="receiptName" class="text-sm muted">No receipt selected</span><button class="text-sm underline hidden" id="removeReceipt" onclick="clearReceipt()">Remove</button></div>
+   <div class="grid sm:grid-cols-2 gap-3 mt-4"><label class="text-sm font-bold">Guest name *<input id="guestName" class="field mt-1" autocomplete="name" required></label><label class="text-sm font-bold">WhatsApp number *<input id="guestPhone" class="field mt-1" autocomplete="tel" required></label><label class="text-sm font-bold">Estimated arrival<input id="arrival" type="time" class="field mt-1"></label><label class="text-sm font-bold">Special requests<textarea id="requests" rows="2" class="field mt-1"></textarea></label></div>
+   <div class="flex gap-2 mt-5"><button class="btn btn-outline flex-1" onclick="showStep(1)">Back</button><button class="btn btn-primary flex-1" onclick="generateVoucher()">Generate demo voucher</button></div>
+  </div>
+  <div id="voucherView" class="hidden">
+   <div class="flex justify-between items-center gap-2"><p class="eyebrow">Your demo e-voucher</p><span class="text-xs bg-orange-100 text-orange-900 px-3 py-1 rounded-full" id="voucherStatus">DEMO ONLY</span></div>
+   <div id="voucherCard" class="border border-[#ddd4c5] rounded-xl p-5 mt-3 bg-white">
+    <h2 class="font-serif text-2xl text-brand" id="voucherBusiness"></h2><p class="text-xs muted mt-1" id="voucherAddress"></p><div class="border-t my-4"></div>
+    <div class="grid grid-cols-2 gap-3 text-sm"><div><span class="muted">Booking ID</span><b class="block" id="voucherId"></b></div><div><span class="muted">Status</span><b class="block" id="voucherMode"></b></div><div><span class="muted">Guest</span><b class="block" id="voucherGuest"></b></div><div><span class="muted">WhatsApp</span><b class="block" id="voucherPhone"></b></div><div><span class="muted">Dates</span><b class="block" id="voucherDates"></b></div><div><span class="muted">Stay</span><b class="block" id="voucherStay"></b></div></div>
+    <div class="border-t my-4"></div><div id="voucherBreakdown" class="text-sm space-y-1"></div>
+    <div class="border-t my-4"></div><p class="text-xs muted">Remember warm layers, rain gear and offline maps. Please arrive before dark where possible.</p><p class="text-xs muted mt-2" id="voucherContact"></p><p class="text-[10px] text-orange-700 font-extrabold text-center mt-4">DEMO ONLY · @_HSTUDIO24</p>
+   </div>
+   <div class="flex flex-wrap gap-2 mt-4"><button class="btn btn-primary flex-1" onclick="downloadVoucher()">Download PNG</button><button class="btn btn-fire flex-1" onclick="sendWhatsApp()">WhatsApp</button><button class="btn btn-outline flex-1" onclick="shareVoucher()">Share PNG</button></div>
+   <button class="text-sm underline mt-4" onclick="deleteSavedVoucher()">Delete saved voucher</button>
+   <button class="btn btn-outline w-full mt-3" onclick="closeModal('bookingModal')">Close</button>
+  </div>
+ </div>
+</div>
+<div class="modal-wrap" id="lightbox" onclick="if(event.target===this)closeModal('lightbox')"><div class="relative text-center"><button class="close !right-0 !-top-12" onclick="closeModal('lightbox')">×</button><button class="text-white text-3xl absolute -left-10 top-1/2" onclick="moveLightbox(-1)">‹</button><img id="lightboxImage" class="lightbox-img rounded-xl" alt=""><p id="lightboxCaption" class="text-white mt-3"></p><p id="lightboxCount" class="text-white/70 text-xs"></p><button class="text-white text-3xl absolute -right-10 top-1/2" onclick="moveLightbox(1)">›</button></div></div>
+<script>
+/* All editable business facts and sample placeholders live here. */
+const CONFIG={
+ businessName:'Konunukan Garden & Camping Ground',shortName:'Konunukan Gardenstay & Camping',idPrefix:'KGC',
+ address:'Kg. Tenompok (Jalan Tenompok), Bundu Tuhan, 89300 Kundasang, Ranau, Sabah, Malaysia',
+ postal:'Peti Surat 295, Bundu Tuhan, 89307 Ranau (SAMPLE)',
+ whatsapp:'+60198884359',whatsappDisplay:'+60 19-888 4359 (SAMPLE — confirm WhatsApp)',
+ checkIn:'2:00 PM (SAMPLE)',checkOut:'12:00 PM (SAMPLE)',deposit:0,flexMultiplier:1.15,
+ bankName:'Maybank',bankAccount:'000000000000',bankDisplay:'Maybank · 0000 0000 0000 · Demo Only',
+ bookingMode:'INSTANT_100',banner:'DEMO ONLY: Sample design preview crafted for Konunukan Garden & Camping Ground by @_HSTUDIO24. No real payments are accepted here.',
+ studioRate:280,dormRate:55,campAdult:25,campChild:15,campUnder:0,
+ keys:{voucher:'kgc_demo_voucher_v1',guest:'kgc_demo_guest_v1'},
+ maps:'https://www.google.com/maps/search/?api=1&query=Konunukan+Garden+%26+Camping+Ground%2C+Jalan+Tenompok%2C+Bundu+Tuhan',
+ waze:'https://waze.com/ul?q=Konunukan%20Garden%20%26%20Camping%20Ground%2C%20Jalan%20Tenompok%2C%20Bundu%20Tuhan',
+ houseRules:['Respect quiet hours','Campfires only in designated areas','Leave no trace','No loud music','Food policy: confirm with owner'],
+ units:{chalet:{label:'Studio Chalet',capacity:6,type:'unit'},dorm:{label:'Dormitory bed',capacity:1,type:'person'},camp:{label:'Camping Ground',capacity:99,type:'person'}},
+ addOns:{tent:0,sleepingBag:0,sleepingMat:0,firewood:0,bbq:0,breakfast:0,dinner:0,guidedWalk:0},
+ confirmed:{whatsappEnabled:false,groupEmail:'SAMPLE — confirm',wifi:'SAMPLE — confirm',distances:'SAMPLE — confirm',prices:'SAMPLE — confirm'}
+};
+const I18N={
+ en:{step:'Plan your stay',saved:'Saved Voucher · View',none:'No receipt selected',errDates:'Please select valid check-in and check-out dates.',errGuest:'Please enter guest name and WhatsApp number.',unavailable:'Those sample dates are unavailable. Please choose another range.',promo:'Promo applied',noPromo:'Promo code not recognised or not eligible.',success:'Demo voucher generated.',removed:'Receipt removed.',copy:'Account digits copied.',storage:'Could not save voucher on this device.',mode:'DEMO — no real payment',hold:'2-hour hold (sample mode)',camp:'Camping',chalet:'Studio Chalet',dorm:'Dormitory bed',night:'night(s)',discount:'Discount',subtotal:'Stay / entrance fees',deposit:'Refundable deposit',total:'Estimated total',tent:'Tents',receipt:'Receipt attached in chat separately (attach your screenshot and voucher PNG).'},
+ bm:{step:'Rancang penginapan',saved:'Voucher Disimpan · Lihat',none:'Tiada resit dipilih',errDates:'Sila pilih tarikh daftar masuk dan keluar yang sah.',errGuest:'Sila masukkan nama tetamu dan nombor WhatsApp.',unavailable:'Tarikh contoh tidak tersedia. Sila pilih tarikh lain.',promo:'Kod promosi digunakan',noPromo:'Kod promosi tidak sah atau tidak layak.',success:'E-voucher demo dijana.',removed:'Resit dibuang.',copy:'Digit akaun disalin.',storage:'Voucher tidak dapat disimpan pada peranti ini.',mode:'DEMO — tiada bayaran sebenar',hold:'Pegangan 2 jam (mod contoh)',camp:'Perkhemahan',chalet:'Studio Chalet',dorm:'Katil asrama',night:'malam',discount:'Diskaun',subtotal:'Yuran penginapan / masuk',deposit:'Deposit boleh dipulangkan',total:'Jumlah anggaran',tent:'Khemah',receipt:'Resit akan dilampirkan berasingan dalam chat (lampirkan tangkap layar dan PNG voucher).'},
+ zh:{step:'规划住宿',saved:'已保存凭证 · 查看',none:'尚未选择收据',errDates:'请选择有效的入住和退房日期。',errGuest:'请输入客人姓名和 WhatsApp 号码。',unavailable:'所选示例日期不可用，请选择其他日期。',promo:'优惠码已使用',noPromo:'优惠码无效或不符合条件。',success:'示例电子凭证已生成。',removed:'收据已移除。',copy:'账户号码已复制。',storage:'无法在此设备保存凭证。',mode:'演示 — 不接受真实付款',hold:'保留 2 小时（示例模式）',camp:'露营',chalet:'单间木屋',dorm:'宿舍床位',night:'晚',discount:'折扣',subtotal:'住宿 / 入场费',deposit:'可退还押金',total:'预估总额',tent:'帐篷',receipt:'请在聊天中另外附上收据截图和凭证 PNG。'}
+};
+let lang='en',rate='saver',calOffset=0,lightItems=[],lightIndex=0,currentVoucher=null,receiptData=null,receiptFileName='',lastFocus=null;
+const $=id=>document.getElementById(id), tr=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2800)}
+function setText(){ $('demoTop').textContent=CONFIG.banner;$('demoBottom').textContent=CONFIG.banner;$('bankAccountNumber').textContent=CONFIG.bankDisplay;$('receiptName').textContent=receiptFileName||tr('none');if(currentVoucher)renderVoucher(); }
+function setLanguage(v){lang=v;document.documentElement.lang=v==='zh'?'zh':v;setText()}
+$('language').addEventListener('change',e=>setLanguage(e.target.value));
+$('themeToggle').addEventListener('click',()=>{$('hero').classList.toggle('is-night');$('themeToggle').textContent=$('hero').classList.contains('is-night')?'☀':'☾';document.documentElement.style.setProperty('--brand',$('hero').classList.contains('is-night')?'#496b73':'#315b43')});
+function setRate(v){rate=v;$('ratePlan').value=v;document.querySelectorAll('.rateTab').forEach(b=>{b.classList.toggle('btn-primary',b.dataset.rate===v);b.classList.toggle('btn-outline',b.dataset.rate!==v)});updateRateCards();calculate()}
+function updateRateCards(){let m=rate==='flex'?CONFIG.flexMultiplier:1;$('chaletPrice').innerHTML=`RM ${Math.round(CONFIG.studioRate*m)} <small class="text-sm font-normal">sample / night</small>`;$('dormPrice').innerHTML=`RM ${Math.round(CONFIG.dormRate*m)} <small class="text-sm font-normal">sample / person / night</small>`}
+function dateISO(d){return d.toISOString().slice(0,10)}
+function initDates(){let d=new Date();d.setDate(d.getDate()+1);$('quickIn').value=dateISO(d);$('bookIn').value=dateISO(d);d.setDate(d.getDate()+2);$('quickOut').value=dateISO(d);$('bookOut').value=dateISO(d);$('quickIn').min=dateISO(new Date());$('bookIn').min=dateISO(new Date());$('bookOut').min=$('bookIn').value}
+function nights(){let a=new Date($('bookIn').value+'T12:00:00'),b=new Date($('bookOut').value+'T12:00:00');return Math.round((b-a)/86400000)}
+function bookedDate(s){let d=new Date(s+'T12:00:00'),day=d.getDate();return day===2||day===3||day===4}
+function validDates(){return $('bookIn').value&&$('bookOut').value&&nights()>0&&new Date($('bookIn').value+'T12:00:00')>=new Date(dateISO(new Date())+'T12:00:00')}
+function available(){if(!validDates())return false;let d=new Date($('bookIn').value+'T12:00:00');for(let i=0;i<nights();i++){if(bookedDate(dateISO(d)))return false;d.setDate(d.getDate()+1)}return true}
+function openBooking(type){lastFocus=document.activeElement;$('bookingModal').classList.add('open');document.body.style.overflow='hidden';showStep(1);if(type)$('bookType').value=type;updateBookingFields();calculate();setTimeout(()=>$('bookIn').focus(),50)}
+function closeModal(id){$(id).classList.remove('open');if(!$('bookingModal').classList.contains('open')&&!$('lightbox').classList.contains('open'))document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function showStep(n){$('stepOne').classList.toggle('hidden',n!==1);$('stepTwo').classList.toggle('hidden',n!==2);$('voucherView').classList.toggle('hidden',n!==3)}
+function updateBookingFields(){let t=$('bookType').value,c=t==='camp';$('unitsLabel').classList.toggle('hidden',c);$('adultsLabel').classList.toggle('hidden',c);$('childrenLabel').classList.toggle('hidden',c);['campTeenLabel','campChildLabel','campUnderLabel','tentLabel'].forEach(id=>$(id).classList.toggle('hidden',!c));$('unitsLabel').querySelector('input').previousSibling.textContent=t==='dorm'?'Number of beds':'Number of chalets';calculate()}
+function guestCount(){return $('bookType').value==='camp'?['campTeen','campChild','campUnder'].reduce((n,id)=>n+Math.max(0,+$(id).value||0),0):Math.max(1,+$('adults').value||1)+Math.max(0,+$('children').value||0)}
+function calculate(){if(!$('priceBreakdown'))return;let t=$('bookType').value,n=nights(),m=$('ratePlan').value==='flex'?CONFIG.flexMultiplier:1,qty=t==='camp'?guestCount():Math.max(1,+$('units').value||1),base=t==='chalet'?CONFIG.studioRate:t==='dorm'?CONFIG.dormRate:CONFIG.campAdult,fee=t==='camp'?(Math.max(0,+$('campTeen').value||0)*CONFIG.campAdult+Math.max(0,+$('campChild').value||0)*CONFIG.campChild+Math.max(0,+$('campUnder').value||0)*CONFIG.campUnder):base*qty;fee=Math.round(fee*n*m*100)/100;let promo=$('promo').value.trim().toUpperCase(),disc=0,eligible=false;if(n>=5)disc=.10;else if(n>=3)disc=.05;if(promo==='DIRECT10'){disc=.10;eligible=true}else if(promo==='WEEKDAY'){let weekday=true,d=new Date(($('bookIn').value||dateISO(new Date()))+'T12:00:00');for(let i=0;i<n;i++){if([5,6].includes(d.getDay()))weekday=false;d.setDate(d.getDate()+1)}if(weekday){disc=.12;eligible=true}}let discount=Math.round(fee*disc*100)/100,total=fee-discount+CONFIG.deposit;$('capacityNotice').textContent=t==='chalet'&&guestCount()>6?'Capacity note: sample chalet guideline is 4–6 guests; please confirm with the owner.':'';$('priceBreakdown').innerHTML=`<div class="flex justify-between"><span>${tr('subtotal')} (${n>0?n:0} ${tr('night')})</span><b>RM ${fee.toFixed(2)}</b></div><div class="flex justify-between"><span>${tr('discount')} (${Math.round(disc*100)}%)</span><b>− RM ${discount.toFixed(2)}</b></div>${CONFIG.deposit>0?`<div class="flex justify-between"><span>${tr('deposit')}</span><b>RM ${CONFIG.deposit.toFixed(2)}</b></div>`:''}<div class="flex justify-between border-t pt-2 text-base"><b>${tr('total')}</b><b>RM ${total.toFixed(2)}</b></div><p class="text-xs muted">${$('ratePlan').value==='flex'?'Flexible sample rate includes +15%.':'Direct Saver sample rate.'} ${promo? (disc?tr('promo'):tr('noPromo')):''}</p>`;return {t,n,qty,fee,discount,total,disc}}
+function quickSearch(){let a=$('quickIn').value,b=$('quickOut').value;if(!a||!b||new Date(b)<=new Date(a)){toast(tr('errDates'));return}$('bookIn').value=a;$('bookOut').value=b;$('bookType').value=$('quickType').value;$('adults').value=$('quickAdults').value;$('children').value=$('quickChildren').value;updateBookingFields();let avail=available();$('quickStatus').textContent=avail?'Sample dates appear available. Continue to review your booking.':tr('unavailable');$('quickStatus').className='text-sm mt-2 '+(avail?'text-green-800':'text-red-700');openBooking($('quickType').value)}
+function goStepTwo(){if(!validDates()){toast(tr('errDates'));return}if(!available()){toast(tr('unavailable'));return}calculate();$('modeNotice').textContent=CONFIG.bookingMode==='HOLD_2HR'?tr('hold'):tr('mode');$('bankAccountNumber').textContent=CONFIG.bankDisplay;showStep(2)}
+async function copyAccount(){try{await navigator.clipboard.writeText(CONFIG.bankAccount);toast(tr('copy'))}catch(e){let x=document.createElement('textarea');x.value=CONFIG.bankAccount;document.body.appendChild(x);x.select();try{document.execCommand('copy');toast(tr('copy'))}catch(_){toast('Copy unavailable on this browser')}x.remove()}}
+async function previewReceipt(e){let f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Please choose a readable image (JPG, PNG or WebP). HEIC may not preview.');e.target.value='';return}receiptFileName=f.name;try{let bmp=await createImageBitmap(f),scale=Math.min(1,1000/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);receiptData=c.toDataURL('image/jpeg',.78);$('receiptPreview').src=receiptData;$('receiptPreview').classList.remove('hidden');$('removeReceipt').classList.remove('hidden');$('receiptName').textContent=receiptFileName}catch(err){receiptData=null;toast('This image could not be read. Try JPG or PNG.');clearReceipt()}}
+function clearReceipt(){receiptData=null;receiptFileName='';$('receipt').value='';$('receiptPreview').removeAttribute('src');$('receiptPreview').classList.add('hidden');$('removeReceipt').classList.add('hidden');$('receiptName').textContent=tr('none')}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function generateVoucher(){if(!validDates()||!available()){toast(tr('unavailable'));showStep(1);return}let name=$('guestName').value.trim(),phone=$('guestPhone').value.trim();if(!name||!phone){toast(tr('errGuest'));return}let calc=calculate(),t=calc.t,stay=t==='camp'?tr('camp'):t==='dorm'?tr('dorm'):tr('chalet'),id=CONFIG.idPrefix+dateISO(new Date()).replaceAll('-','')+String(Math.floor(1000+Math.random()*9000));currentVoucher={id,name,phone,arrival:$('arrival').value,requests:$('requests').value,checkIn:$('bookIn').value,checkOut:$('bookOut').value,stay,type:t,rate:$('ratePlan').value,calc,guests:guestCount(),adults:+$('campTeen').value||0,children:+$('campChild').value||0,under:+$('campUnder').value||0,tents:+$('tents').value||0,receiptName:receiptFileName,mode:CONFIG.bookingMode,lang};try{localStorage.setItem(CONFIG.keys.voucher,JSON.stringify(currentVoucher));localStorage.setItem(CONFIG.keys.guest,JSON.stringify({name,phone}))}catch(e){toast(tr('storage'))}renderVoucher();showStep(3);clearReceipt();$('promo').value='';toast(tr('success'))}
+function renderVoucher(){if(!currentVoucher)return;let v=currentVoucher,c=v.calc;$('voucherBusiness').textContent=CONFIG.businessName;$('voucherAddress').textContent=CONFIG.address;$('voucherId').textContent=v.id;$('voucherMode').textContent=v.mode==='HOLD_2HR'?tr('hold'):tr('mode');$('voucherStatus').textContent=v.mode==='HOLD_2HR'?'2-HOUR HOLD':'DEMO ONLY';$('voucherGuest').textContent=v.name;$('voucherPhone').textContent=v.phone;$('voucherDates').textContent=v.checkIn+' → '+v.checkOut;$('voucherStay').textContent=v.stay+' · '+v.guests+' guests'+(v.type==='camp'?' · '+v.tents+' tents':'');$('voucherContact').textContent=CONFIG.whatsappDisplay+' · '+CONFIG.address;$('voucherBreakdown').innerHTML=`<div class="flex justify-between"><span>${tr('subtotal')}</span><b>RM ${c.fee.toFixed(2)}</b></div><div class="flex justify-between"><span>${tr('discount')} (${Math.round(c.disc*100)}%)</span><b>− RM ${c.discount.toFixed(2)}</b></div>${CONFIG.deposit>0?`<div class="flex justify-between"><span>${tr('deposit')}</span><b>RM ${CONFIG.deposit.toFixed(2)} (returned at check-out)</b></div>`:''}<div class="flex justify-between font-extrabold text-lg border-t pt-2"><span>${tr('total')}</span><b>RM ${c.total.toFixed(2)}</b></div>${v.type==='camp'?`<p>${tr('camp')}: age 13+ ${v.adults}, age 7–12 ${v.children}, under 7 ${v.under}; ${tr('tent')}: ${v.tents}</p>`:''}`;try{let saved=localStorage.getItem(CONFIG.keys.voucher);if(saved){/* Saved voucher can be reopened by the owner from browser storage. */}}catch(e){}}
+function voucherText(){let v=currentVoucher;if(!v)return'';return `${CONFIG.businessName}\n${tr('mode')}\nBooking ID: ${v.id}\nGuest: ${v.name}\nWhatsApp: ${v.phone}\nDates: ${v.checkIn} to ${v.checkOut}\nStay: ${v.stay}\n${tr('total')}: RM ${v.calc.total.toFixed(2)}\n${tr('receipt')}\n${CONFIG.whatsappDisplay}\n${CONFIG.maps}\nReminder: cool nights; bring warm layers and rain gear. DEMO ONLY — no real payment.`}
+function sendWhatsApp(){if(!currentVoucher)return;window.open('https://wa.me/60198884359?text='+encodeURIComponent(voucherText()),'_blank','noopener')}
+function makeVoucherCanvas(){return new Promise(async resolve=>{await document.fonts.ready;let v=currentVoucher,c=v.calc,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),w=788,pad=42,line=30;let lines=[CONFIG.businessName,CONFIG.address,'',`BOOKING ID  ${v.id}`,`STATUS  ${v.mode==='HOLD_2HR'?'2-hour hold':'DEMO — no real payment'}`,`GUEST  ${v.name}`,`WHATSAPP  ${v.phone}`,`DATES  ${v.checkIn}  →  ${v.checkOut}`,`STAY  ${v.stay} · ${v.guests} guests${v.type==='camp'?' · '+v.tents+' tents':''}`,'','PRICE BREAKDOWN',`${tr('subtotal')}  RM ${c.fee.toFixed(2)}`,`${tr('discount')}  − RM ${c.discount.toFixed(2)}`,...(CONFIG.deposit>0?[`${tr('deposit')}  RM ${CONFIG.deposit.toFixed(2)} (returned at check-out)`]:[]),`${tr('total')}  RM ${c.total.toFixed(2)}`,...(v.type==='camp'?[`Campers: age 13+ ${v.adults}; age 7–12 ${v.children}; under 7 ${v.under}; tents ${v.tents}`]:[]),'',`DEMO ACCOUNT  ${CONFIG.bankDisplay}`,`CONTACT  ${CONFIG.whatsappDisplay}`,'DIRECTIONS  Google Maps / Waze search: Jalan Tenompok, Bundu Tuhan','ARRIVAL REMINDER  Bring warm layers and rain gear; download offline maps.','',`DEMO ONLY · @_HSTUDIO24`];let h=pad*2+lines.length*line+30;canvas.width=w*2;canvas.height=h*2;ctx.scale(2,2);ctx.fillStyle='#fffdf7';ctx.fillRect(0,0,w,h);ctx.fillStyle='#315b43';ctx.font='bold 27px Fraunces, Georgia, serif';ctx.fillText(lines[0],pad,pad+12);ctx.fillStyle='#74685c';ctx.font='15px "Nunito Sans", "Noto Sans SC", sans-serif';ctx.fillText(lines[1],pad,pad+40);ctx.strokeStyle='#d9d3c7';ctx.beginPath();ctx.moveTo(pad,pad+56);ctx.lineTo(w-pad,pad+56);ctx.stroke();let y=pad+88;lines.slice(3).forEach((s,i)=>{ctx.fillStyle=s.startsWith('DEMO ONLY')?'#a95328':'#493b30';ctx.font=(s==='PRICE BREAKDOWN'||s.startsWith('DEMO ONLY')?'bold 16px':'15px')+' "Nunito Sans","Noto Sans SC","PingFang SC",Arial,sans-serif';ctx.fillText(s,pad,y);y+=line});resolve(canvas)})}
+async function downloadVoucher(){try{let c=await makeVoucherCanvas(),blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)throw Error('PNG unavailable');let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`${CONFIG.idPrefix}-${currentVoucher.id}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}catch(e){toast('PNG could not download here. Use Share PNG or long-press the voucher screenshot.');}}
+async function shareVoucher(){try{let c=await makeVoucherCanvas(),blob=await new Promise(r=>c.toBlob(r,'image/png')),file=new File([blob],`${currentVoucher.id}.png`,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:CONFIG.businessName,text:voucherText()});else{await downloadVoucher();toast('PNG downloaded. Attach it in WhatsApp with your receipt screenshot.')}}catch(e){toast('Sharing is unavailable. Download the PNG and attach it manually.');}}
+function deleteSavedVoucher(){try{localStorage.removeItem(CONFIG.keys.voucher);localStorage.removeItem(CONFIG.keys.guest);currentVoucher=null;toast('Saved voucher deleted.')}catch(e){toast('Could not delete saved voucher.')}}
+function renderCalendar(delta=0){calOffset+=delta;let d=new Date();d.setDate(1);d.setMonth(d.getMonth()+calOffset);$('calMonth').textContent=d.toLocaleDateString(lang==='zh'?'zh-CN':lang==='bm'?'ms-MY':'en-US',{month:'long',year:'numeric'});let first=d.getDay(),days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),grid=$('calendarGrid');grid.innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<b class="text-xs muted py-2">${x}</b>`).join('');for(let i=0;i<first;i++)grid.insertAdjacentHTML('beforeend','<span></span>');for(let day=1;day<=days;day++){let date=new Date(d.getFullYear(),d.getMonth(),day),s=dateISO(date),past=date<new Date(dateISO(new Date())+'T00:00:00'),busy=bookedDate(s);let b=document.createElement('button');b.textContent=day;b.className='rounded-lg py-3 '+(past?'text-gray-300':busy?'bg-[repeating-linear-gradient(135deg,#eee,#eee_4px,#c8c0b3_4px,#c8c0b3_7px)] text-gray-500':'bg-green-100 text-green-900 hover:bg-green-200');b.disabled=past||busy;b.title=busy?'Sample booked':'Select date';b.onclick=()=>{if(!$('bookIn').value||$('bookOut').value<=$('bookIn').value){$('bookIn').value=s;$('bookOut').value='';toast('Check-in selected. Choose check-out in the booking form.')}else{$('bookOut').value=s;toast('Date range updated. Open booking to continue.')}};grid.appendChild(b)}}
+function quickSaved(){try{let v=localStorage.getItem(CONFIG.keys.voucher);if(v){let b=document.createElement('button');b.className='fixed right-3 bottom-20 z-50 bg-orange-100 text-orange-900 rounded-full px-4 py-2 text-xs font-bold shadow';b.textContent=tr('saved');b.onclick=()=>{currentVoucher=JSON.parse(localStorage.getItem(CONFIG.keys.voucher));openBooking();renderVoucher();showStep(3)};document.body.appendChild(b)}}catch(e){}}
+function filterGallery(cat){document.querySelectorAll('#galleryFilters button').forEach(b=>{b.classList.toggle('active',b.dataset.filter===cat);b.classList.toggle('btn-primary',b.dataset.filter===cat);b.classList.toggle('btn-outline',b.dataset.filter!==cat)});document.querySelectorAll('#galleryGrid figure').forEach(f=>f.style.display=cat==='all'||f.dataset.cat===cat?'':'none')}
+document.querySelectorAll('#galleryFilters button').forEach(b=>b.addEventListener('click',()=>filterGallery(b.dataset.filter)));
+function galleryOpen(fig){lightItems=[...document.querySelectorAll('#galleryGrid figure')].filter(f=>f.style.display!=='none');lightIndex=lightItems.indexOf(fig);showLightbox()}
+function showLightbox(){let f=lightItems[lightIndex];if(!f)return;$('lightboxImage').src=f.querySelector('img').src;$('lightboxImage').alt=f.querySelector('img').alt;$('lightboxCaption').textContent=f.querySelector('figcaption').textContent;$('lightboxCount').textContent=`${lightIndex+1} / ${lightItems.length}`;$('lightbox').classList.add('open');document.body.style.overflow='hidden'}
+function moveLightbox(d){lightIndex=(lightIndex+d+lightItems.length)%lightItems.length;showLightbox()}
+$('galleryGrid').addEventListener('click',e=>{let f=e.target.closest('figure');if(f)galleryOpen(f)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal-wrap.open').forEach(m=>closeModal(m.id))}if($('lightbox').classList.contains('open')){if(e.key==='ArrowRight')moveLightbox(1);if(e.key==='ArrowLeft')moveLightbox(-1)}});
+let touchX=0;$('lightbox').addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});$('lightbox').addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>45)moveLightbox(dx<0?1:-1)},{passive:true});
+$('bookIn').addEventListener('change',()=>{let v=$('bookIn').value;$('bookOut').min=v;if($('bookOut').value&&$('bookOut').value<=v)$('bookOut').value='';calculate()});$('bookOut').addEventListener('change',calculate);$('calUnit').addEventListener('change',()=>toast('Sample calendar view: '+$('calUnit').value));
+window.addEventListener('scroll',()=>$('header').classList.toggle('scrolled',window.scrollY>10),{passive:true});
+const navTargets=['stay','gallery','availability','nearby'];
+function updateActiveNavigation(){
+ let current='stay',threshold=150;
+ navTargets.forEach(id=>{let el=$(id);if(el&&el.getBoundingClientRect().top<=threshold)current=id});
+ document.querySelectorAll('.bottom-link[href^="#"],.nav-link[href^="#"]').forEach(a=>{
+  a.classList.toggle('active',a.getAttribute('href')==='#'+current);
+ });
+}
+window.addEventListener('scroll',updateActiveNavigation,{passive:true});
+window.addEventListener('resize',updateActiveNavigation);
+document.querySelectorAll('.bottom-link[href^="#"],.nav-link[href^="#"]').forEach(a=>a.addEventListener('click',()=>{setTimeout(updateActiveNavigation,250)}));
+function init(){initDates();setText();updateRateCards();renderCalendar();quickSaved();let guest=localStorage.getItem(CONFIG.keys.guest);if(guest){try{let g=JSON.parse(guest);$('guestName').value=g.name||'';$('guestPhone').value=g.phone||''}catch(e){}}}
+init();
 
-  <footer class="bg-bgDeep text-white/75 border-t border-white/10 pb-24 lg:pb-0">
-    <div class="max-w-7xl mx-auto px-4 py-10 flex flex-wrap justify-between gap-6"><div><div class="serif text-3xl text-white" id="footerName">Highland Homestay Kundasang</div><p class="text-xs mt-2">A mountain balcony retreat in Sabah, Malaysia.</p></div><div class="text-xs leading-6">Jalan Sinisian, Pekan Kundasang,<br>89300 Kundasang, Sabah, Malaysia<br><span id="footerPhone"></span></div><div class="text-xs">Website concept by <b>@_HSTUDIO24</b><br>All booking and payment features are simulated.</div></div>
-    <div class="demo-banner">DEMO ONLY: Sample design preview crafted for Highland Homestay Kundasang by @_HSTUDIO24. No real payments are accepted here.</div>
-  </footer>
-  <nav class="bottom-nav" id="bottomNav" aria-label="Sections"><span class="pill" aria-hidden="true"></span><a href="#home" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h5v-6h4v6h5V10"/></svg>Home</a><a href="#rooms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V5M3 16h18v4M3 11h15a3 3 0 013 3v2M7 11V8h5v3"/></svg>Rooms</a><a href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M4 18l5-5 4 3 3-3 5 5"/></svg>Gallery</a><a href="#availability"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Dates</a><a href="#offers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-7 7zM8 8h.01"/></svg>Offers</a></nav>
-  <div id="toast" class="toast" role="status"></div>
+// Keep image slots visually complete if a remote photo is unavailable.
+(function installImageFallbacks(){
+ const makeFallback=(label)=>{
+   const clean=(label||'Nature view').replace(/[&<>"']/g,' ').trim().slice(0,54)||'Nature view';
+   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#294536"/><stop offset=".55" stop-color="#789078"/><stop offset="1" stop-color="#c1b18d"/></linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/><circle cx="930" cy="175" r="78" fill="#f2e5bd" opacity=".8"/><path d="M0 590 260 330 430 510 650 250 930 560 1080 390 1200 520V800H0Z" fill="#263f34" opacity=".72"/><path d="M0 670 240 500 420 620 700 440 940 650 1120 520 1200 600V800H0Z" fill="#172e27" opacity=".62"/><rect x="70" y="680" width="1060" height="2" fill="#fff" opacity=".4"/><text x="600" y="735" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="30" letter-spacing="3">${clean.replace(/&/g,'and')}</text></svg>`;
+   return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+ };
+ document.querySelectorAll('img[src]').forEach(img=>{
+   img.addEventListener('error',function(){
+     if(this.dataset.fallbackApplied)return;
+     this.dataset.fallbackApplied='1';this.classList.add('image-fallback');
+     this.src=makeFallback(this.alt||'Garden and nature');
+   },{once:true});
+ });
+ // Background photos (hero and wide quote band) also get a designed fallback.
+ document.querySelectorAll('.hero-bg,.photo-band').forEach(el=>{
+   const bg=getComputedStyle(el).backgroundImage;
+   const match=bg.match(/url\(["']?(.*?)["']?\)/);
+   if(!match)return;
+   const probe=new Image();
+   probe.onerror=()=>el.classList.add('image-fallback-bg');
+   probe.src=match[1];
+ });
+})();
 
-  <!-- Unit details -->
-  <div class="modal-backdrop" id="unitModal" onclick="backdropClose(event,'unitModal')"><div class="modal-panel"><button class="absolute right-5 top-4 text-2xl" onclick="closeModal('unitModal')">×</button><div id="unitModalContent"></div></div></div>
-  <!-- Booking drawer/modal -->
-  <div class="modal-backdrop" id="bookingModal" onclick="backdropClose(event,'bookingModal')"><div class="modal-panel">
-    <button class="absolute right-5 top-4 text-2xl" onclick="closeModal('bookingModal')">×</button>
-    <div class="mb-5"><p class="text-xs uppercase tracking-widest text-brand font-bold">Direct booking · Demo</p><h2 class="serif text-4xl">Reserve your stay</h2><div class="flex gap-2 mt-4 text-xs"><span id="stepOneTag" class="rounded-full bg-brand text-white px-3 py-1">1 · Your stay</span><span id="stepTwoTag" class="rounded-full bg-gray-200 px-3 py-1">2 · Demo payment</span></div></div>
-    <div id="bookingStep1" class="step active">
-      <div class="grid sm:grid-cols-2 gap-3"><label class="text-xs font-semibold">Room<select id="bookingUnit" class="field mt-1"><option value="double">Double / Comfort Triple</option><option value="family">Family Suite</option><option value="king">King Suite · Mountain View</option></select></label><label class="text-xs font-semibold">Rate type<select id="bookingTier" class="field mt-1"><option value="saver">Direct Saver Rate</option><option value="flex">Instant Priority / Flexible (+15%)</option></select></label><label class="text-xs font-semibold">Check-in<input id="bookIn" type="date" class="field mt-1" required></label><label class="text-xs font-semibold">Check-out<input id="bookOut" type="date" class="field mt-1" required></label><label class="text-xs font-semibold">Adults<input id="bookAdults" type="number" min="1" max="10" value="2" class="field mt-1"></label><label class="text-xs font-semibold">Children<input id="bookChildren" type="number" min="0" max="8" value="0" class="field mt-1"></label></div>
-      <div id="capacityNotice" class="text-xs text-amber-800 mt-2"></div>
-      <div class="grid sm:grid-cols-2 gap-3 mt-4"><label class="text-xs font-semibold">Full name *<input id="guestName" class="field mt-1" autocomplete="name" required></label><label class="text-xs font-semibold">WhatsApp *<input id="guestPhone" class="field mt-1" autocomplete="tel" required></label><label class="text-xs font-semibold">Arrival time<input id="arrivalTime" type="text" class="field mt-1" placeholder="e.g. 4:00 PM"></label><label class="text-xs font-semibold">Special requests<textarea id="specialRequests" class="field mt-1" rows="2"></textarea></label></div>
-      <div class="mt-4"><label class="text-xs font-semibold">Promo code<input id="promoCode" class="field mt-1 uppercase" placeholder="DIRECT10 / WEEKDAY"></label><p id="promoStatus" class="text-xs mt-1 text-inkSoft"></p></div>
-      <div class="mt-4"><p class="text-xs font-semibold mb-2">Optional add-ons</p><div class="grid sm:grid-cols-3 gap-2 text-sm"><label class="bg-white rounded-xl p-3 border"><input type="checkbox" class="addon" value="bbq"> BBQ set <span class="block text-xs text-inkSoft">RM 45 / set</span></label><label class="bg-white rounded-xl p-3 border"><input type="checkbox" class="addon" value="breakfast"> Breakfast <span class="block text-xs text-inkSoft">RM 20 / pax</span></label><label class="bg-white rounded-xl p-3 border"><input type="checkbox" class="addon" value="dinner"> Dinner catering <span class="block text-xs text-inkSoft">RM 35 / pax · vegetarian option</span></label></div></div>
-      <div id="priceBreakdown" class="bg-bg rounded-xl p-4 mt-4 text-sm"></div>
-      <button class="btn btn-primary w-full mt-5" onclick="goPayment()">Continue to demo payment →</button>
-    </div>
-    <div id="bookingStep2" class="step">
-      <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-sm mb-4"><b>DEMO ONLY – no real payment.</b><p class="mt-1">This is a sample transfer screen. Do not transfer money. No payment is processed or verified.</p></div>
-      <div class="bg-white rounded-2xl p-5 border"><p class="text-xs text-inkSoft">Demo account name</p><b id="bankAccountName">HL Highland Kundasang · Demo</b><p class="text-xs text-inkSoft mt-3">Demo account number</p><div class="flex justify-between items-center gap-2"><b id="bankAccountNumber" class="tracking-wide">Maybank · 0000 0000 0000 · Demo Only</b><button class="btn btn-outline !py-2 !px-3 text-xs" onclick="copyAccount()">Copy digits</button></div><p class="text-xs text-inkSoft mt-3">Demo transfer amount</p><div id="transferAmount" class="text-3xl font-bold text-brand">RM 0.00</div></div>
-      <label class="block text-xs font-semibold mt-4">Upload a receipt screenshot (optional demo image)<input id="receiptInput" type="file" accept="image/*" class="block w-full mt-2 text-sm" onchange="handleReceipt(this)"></label><div id="receiptLabel" class="text-xs text-inkSoft mt-1">No file selected</div><div id="receiptPreviewWrap" class="hidden mt-3"><img id="receiptPreview" class="max-h-44 rounded-xl border" alt="Receipt preview"><button class="text-xs underline mt-2" onclick="removeReceipt()">Remove receipt</button></div>
-      <div class="text-xs text-inkSoft mt-4" id="paymentNotice">Demo only. No real payment accepted.</div>
-      <div class="flex gap-2 mt-5"><button class="btn btn-outline flex-1" onclick="backToDetails()">Back</button><button class="btn btn-primary flex-1" onclick="generateVoucher()">Generate demo voucher</button></div>
-    </div>
-    <div id="bookingStep3" class="step">
-      <div id="voucherCard" class="bg-white rounded-2xl border p-5"></div>
-      <div class="grid sm:grid-cols-2 gap-2 mt-4"><button class="btn btn-primary" onclick="downloadVoucher()">Download voucher PNG</button><button class="btn btn-outline" onclick="sendWhatsApp()">Send to WhatsApp</button><button class="btn btn-outline" onclick="shareVoucher()">Share voucher file</button><button class="btn btn-outline" onclick="closeModal('bookingModal')">Close</button></div>
-      <p class="text-xs text-inkSoft mt-3">WhatsApp opens a pre-filled message. Attach your receipt and voucher PNG in the chat if needed.</p>
-    </div>
-  </div></div>
-  <!-- Gallery lightbox -->
-  <div class="modal-backdrop" id="lightbox" onclick="backdropClose(event,'lightbox')"><div class="text-center text-white"><button class="absolute top-5 right-6 text-4xl" onclick="closeModal('lightbox')">×</button><div class="flex items-center gap-4"><button class="text-4xl" onclick="galleryMove(-1)">‹</button><img id="lightboxImage" class="lightbox-img rounded-xl" alt=""><button class="text-4xl" onclick="galleryMove(1)">›</button></div><p id="lightboxCaption" class="mt-3"></p><p id="lightboxCounter" class="text-xs text-white/70 mt-1"></p></div></div>
-  <div id="imageSaveOverlay" class="modal-backdrop" onclick="closeModal('imageSaveOverlay')"><div class="modal-panel text-center"><button class="absolute right-5 top-4 text-2xl" onclick="closeModal('imageSaveOverlay')">×</button><p class="font-semibold mb-3">Long-press the image to save it</p><img id="saveVoucherImage" class="w-full rounded-xl" alt="Voucher image"></div></div>
-  <section id="owner-demo" class="hidden max-w-4xl mx-auto p-8"><h2 class="serif text-4xl">Owner savings calculator</h2><div class="grid sm:grid-cols-2 gap-3 mt-4"><input id="ownerRate" class="field" type="number" value="240" placeholder="Average nightly rate"><input id="ownerBookings" class="field" type="number" value="25" placeholder="Bookings / month"><input id="ownerNights" class="field" type="number" value="2" placeholder="Average nights"><input id="ownerCommission" class="field" type="number" value="18" placeholder="OTA commission %"></div><p id="ownerResult" class="mt-4 font-bold"></p></section>
-
-  <script>
-  const CONFIG = {
-    businessName:"Highland Homestay Kundasang", shortCode:"HLK", idPrefix:"HLK",
-    address:"Jalan Sinisian, Pekan Kundasang, 89300 Kundasang, Sabah, Malaysia",
-    whatsapp:"60178285522", whatsappDisplay:"+60 17-828 5522",
-    checkIn:"3:00 PM", checkOut:"11:00 AM", deposit:100, flexibleMultiplier:1.15,
-    bankName:"Maybank", accountName:"HL Highland Kundasang · Demo", accountNumber:"0000 0000 0000",
-    mapsUrl:"https://www.google.com/maps/search/?api=1&query=Jalan+Sinisian+Pekan+Kundasang+Sabah",
-    wazeUrl:"https://waze.com/ul?q=Jalan%20Sinisian%20Pekan%20Kundasang%20Sabah&navigate=yes",
-    localStorageKeys:{guest:"hlk_guest_v1",voucher:"hlk_voucher_v1",booked:"hlk_demo_booked_v1"},
-    demoBanner:"DEMO ONLY: Sample design preview crafted for Highland Homestay Kundasang by @_HSTUDIO24. No real payments are accepted here.",
-    handle:"@_HSTUDIO24"
-  };
-  const BOOKING_MODE='INSTANT_100'; // INSTANT_100 or HOLD_2HR
-  const REFUNDABLE_DEPOSIT_RM=100;
-  const UNITS={
-    double:{name:"Double / Comfort Triple Room",capacity:3,price:165,beds:"1 Queen bed / selected triple setup",features:["Hill / landmark view","Private bathroom","Electric kettle","Outdoor dining area"],photo:"https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80"},
-    family:{name:"Family Suite / Double or Twin Room",capacity:4,price:240,beds:"2 Queen beds / sofa bed",features:["Direct Mount Kinabalu view","Family-friendly layout","Large windows"],photo:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"},
-    king:{name:"Suite with Mountain View / King Suite",capacity:5,price:320,beds:"2 King beds",features:["441 sq ft","Direct Mount Kinabalu view","Windows / balcony facing the mountain"],photo:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80"}
-  };
-  const ADDONS={bbq:{price:45,type:"set",label:"BBQ Equipment set"},breakfast:{price:20,type:"pax",label:"Morning Breakfast"},dinner:{price:35,type:"pax",label:"Dinner Catering"}};
-  const I18N={
-    en:{available:"unit(s) available for your selected dates.",chooseDates:"Choose check-in and check-out dates",noAvailability:"Those dates overlap demo-booked dates. Please choose another range.",required:"Please enter your name, WhatsApp number and valid dates.",receipt:"No file selected",removed:"No file selected",voucher:"DEMO BOOKING E-VOUCHER",status:"DEMO – no real payment",hold:"2-hour hold · Demo only",dates:"Dates",times:"Times",deposit:"Refundable security deposit",returned:"Returned at check-out",discount:"Room discount",addons:"Add-ons",total:"Estimated total",send:"I will attach my receipt and the voucher PNG in this chat.",saved:"Saved Voucher · View",receiptError:"This image could not be read. Please try a JPG or PNG image.",quota:"Receipt not saved on this device.",success:"Demo voucher generated."},
-    bm:{available:"unit tersedia untuk tarikh pilihan anda.",chooseDates:"Pilih tarikh daftar masuk dan daftar keluar",noAvailability:"Tarikh tersebut bertindih dengan tarikh demo yang telah ditempah. Sila pilih tarikh lain.",required:"Sila isi nama, nombor WhatsApp dan tarikh yang sah.",receipt:"Tiada fail dipilih",removed:"Tiada fail dipilih",voucher:"E-BAUCAR TEMPAHAN DEMO",status:"DEMO – tiada bayaran sebenar",hold:"Pegangan 2 jam · Demo sahaja",dates:"Tarikh",times:"Masa",deposit:"Deposit keselamatan boleh dipulangkan",returned:"Dipulangkan semasa daftar keluar",discount:"Diskaun bilik",addons:"Tambahan",total:"Jumlah anggaran",send:"Saya akan lampirkan resit dan PNG baucar dalam chat ini.",saved:"Baucar Disimpan · Lihat",receiptError:"Imej ini tidak dapat dibaca. Sila cuba imej JPG atau PNG.",quota:"Resit tidak disimpan pada peranti ini.",success:"Baucar demo berjaya dijana."},
-    zh:{available:"间房可供所选日期预订。",chooseDates:"请选择入住和退房日期",noAvailability:"所选日期与演示预订日期重叠，请选择其他日期。",required:"请填写姓名、WhatsApp号码和有效日期。",receipt:"尚未选择文件",removed:"尚未选择文件",voucher:"演示预订电子凭证",status:"演示 – 不涉及真实付款",hold:"保留 2 小时 · 仅演示",dates:"日期",times:"时间",deposit:"可退还押金",returned:"退房时退还",discount:"客房折扣",addons:"附加项目",total:"预估总额",send:"我会在此聊天中附上收据和凭证 PNG。",saved:"已保存凭证 · 查看",receiptError:"无法读取此图片，请尝试 JPG 或 PNG 格式。",quota:"收据未能保存在此设备上。",success:"演示凭证已生成。"}
-  };
-  let lang='en',tier='saver',calendarOffset=0,calendarStart=null,calendarEnd=null,currentVoucher=null,slipDataUrl=null,slipFileName='',galleryItems=[],galleryIndex=0,lastVoucherBlob=null;
-  const $=id=>document.getElementById(id), t=k=>I18N[lang][k]||I18N.en[k]||k;
-  const today=new Date(); today.setHours(0,0,0,0);
-  const dateISO=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
-  const parseDate=s=>{const d=new Date(s+'T00:00:00');return isNaN(d)?null:d};
-  const nightsBetween=(a,b)=>Math.max(0,Math.round((parseDate(b)-parseDate(a))/86400000));
-  const money=n=>'RM '+Number(n||0).toFixed(2);
-  function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').style.display='none',2800)}
-  function setLang(v){lang=v;document.documentElement.lang=v==='zh'?'zh-CN':v==='bm'?'ms':'en';if(currentVoucher)renderVoucher();if($('bookingModal').classList.contains('open'))updatePrice();$('receiptLabel').textContent=slipFileName||t('receipt');renderCalendar();if(!$('searchStatus').classList.contains('hidden'))$('searchStatusText').textContent=$('searchStatusText').textContent.split(' ')[0]+' '+t('available');applyLang();try{localStorage.setItem('hlk_lang',v)}catch(e){}}
-  $('languageSelect').addEventListener('change',e=>setLang(e.target.value));
-  function init(){ $('brandName').textContent=CONFIG.businessName;$('footerName').textContent=CONFIG.businessName;$('footerPhone').textContent=CONFIG.whatsappDisplay;$('mapsLink').href=CONFIG.mapsUrl;$('wazeLink').href=CONFIG.wazeUrl;$('whatsappLink').href=waUrl('Hello, I would like to enquire about a stay.');$('businessSchema').textContent=JSON.stringify({"@context":"https://schema.org","@type":"LodgingBusiness","name":CONFIG.businessName,"telephone":CONFIG.whatsappDisplay,"address":{"@type":"PostalAddress","streetAddress":"Jalan Sinisian, Pekan Kundasang","addressLocality":"Kundasang","postalCode":"89300","addressRegion":"Sabah","addressCountry":"MY"}});
-    const tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);const after=new Date(tomorrow);after.setDate(after.getDate()+1);$('quickIn').min=dateISO(today);$('quickIn').value=dateISO(tomorrow);$('quickOut').min=dateISO(after);$('quickOut').value=dateISO(after);$('bookIn').min=dateISO(today);$('bookOut').min=dateISO(after);$('bookIn').value=dateISO(tomorrow);$('bookOut').value=dateISO(after);
-    const saved=JSON.parse(localStorage.getItem(CONFIG.localStorageKeys.guest)||'{}');$('guestName').value=saved.name||'';$('guestPhone').value=saved.phone||'';
-    renderCalendar();setupGallery();setupReveal();if(location.search.includes('owner'))$('owner-demo').classList.remove('hidden');if(localStorage.getItem(CONFIG.localStorageKeys.voucher)){const p=document.createElement('button');p.className='fixed bottom-28 lg:bottom-6 right-4 z-40 bg-accent text-bgDeep rounded-full px-4 py-2 text-xs font-bold shadow';p.textContent=t('saved');p.onclick=()=>{currentVoucher=JSON.parse(localStorage.getItem(CONFIG.localStorageKeys.voucher));openBooking();showStep(3);renderVoucher()};document.body.appendChild(p)}
-    ownerCalc();
-  }
-  function waUrl(text){return 'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(text)}
-  function getBooked(unit){ // replace with real data
-    const saved=JSON.parse(localStorage.getItem(CONFIG.localStorageKeys.booked)||'{}');const ranges=saved[unit]||[];
-    const start=new Date(today);start.setDate(start.getDate()+4);const end=new Date(start);end.setDate(end.getDate()+2);
-    const deterministic=[{start:dateISO(start),end:dateISO(end)}];return deterministic.concat(ranges);
-  }
-  function isBooked(unit,date){return getBooked(unit).some(r=>date>=r.start&&date<r.end)}
-  function rangeAvailable(unit,start,end){let d=parseDate(start),last=parseDate(end);if(!d||!last||last<=d||d<today)return false;while(d<last){if(isBooked(unit,dateISO(d)))return false;d.setDate(d.getDate()+1)}return true}
-  function calc(unit,start,end,rateTier,addons=[],promo=''){const n=nightsBetween(start,end),u=UNITS[unit];let room=u.price*n*(rateTier==='flex'?CONFIG.flexibleMultiplier:1);let automatic=n>=5?.10:n>=3?.05:0;let promoRate=0,valid='';const code=promo.trim().toUpperCase();if(code==='DIRECT10'){promoRate=.10;valid='DIRECT10'}else if(code==='WEEKDAY'&&n>0){let all=true;for(let d=parseDate(start);d<parseDate(end);d.setDate(d.getDate()+1)){if(![0,1,2,3,4].includes(d.getDay()))all=false}if(all){promoRate=.12;valid='WEEKDAY'}}const discountRate=Math.max(automatic,promoRate);let add=0;addons.forEach(id=>{if(id==='bbq')add+=45;else if(id==='breakfast')add+=20*guests();else if(id==='dinner')add+=35*guests()});const deposit=REFUNDABLE_DEPOSIT_RM>0?REFUNDABLE_DEPOSIT_RM:0;return {n,room,discount:room*discountRate,discountRate,discountLabel:valid|| (automatic?`${Math.round(automatic*100)}% automatic`:''),addons:add,deposit,total:room-room*discountRate+add+deposit,validPromo:valid};}
-  function guests(){return Math.max(1,Number($('bookAdults').value||1)+Number($('bookChildren').value||0))}
-  function selectedAddons(){return [...document.querySelectorAll('.addon:checked')].map(x=>x.value)}
-  function updatePrice(){const unit=$('bookingUnit').value,start=$('bookIn').value,end=$('bookOut').value,calcData=calc(unit,start,end,$('bookingTier').value,selectedAddons(),$('promoCode').value);const u=UNITS[unit];$('capacityNotice').textContent=guests()>u.capacity?`Note: ${guests()} guests exceeds the suggested capacity of ${u.capacity}. Please confirm with the host.`:'';const rows=[['Room rate',money(calcData.room)],...(calcData.discount?[ [t('discount')+' ('+Math.round(calcData.discountRate*100)+'%)','− '+money(calcData.discount)]]:[]),[t('addons'),money(calcData.addons)],...(calcData.deposit?[[t('deposit'),money(calcData.deposit)]]:[]),[t('total'),money(calcData.total)]];$('priceBreakdown').innerHTML=rows.map((r,i)=>`<div class="flex justify-between py-1 ${i===rows.length-1?'font-bold border-t mt-2 pt-3 text-brand':''}"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');const code=$('promoCode').value.trim().toUpperCase();$('promoStatus').textContent=code?(calcData.validPromo?'✓ Promo applied. Best available discount selected.':'Code invalid or weekday conditions not met.'):'Automatic discounts apply when eligible.';return calcData}
-  ['bookingUnit','bookingTier','bookIn','bookOut','bookAdults','bookChildren','promoCode'].forEach(id=>$(id).addEventListener('input',updatePrice));document.querySelectorAll('.addon').forEach(x=>x.addEventListener('change',updatePrice));
-  $('bookIn').addEventListener('change',()=>{const d=parseDate($('bookIn').value);if(!d)return;d.setDate(d.getDate()+1);$('bookOut').min=dateISO(d);if($('bookOut').value<dateISO(d))$('bookOut').value=dateISO(d);updatePrice()});
-  function openBooking(){ $('bookingModal').classList.add('open');document.body.style.overflow='hidden';showStep(1);updatePrice()}
-  function closeModal(id){$(id).classList.remove('open');if(!document.querySelector('.modal-backdrop.open'))document.body.style.overflow=''}
-  function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
-  function showStep(n){[1,2,3].forEach(i=>$('bookingStep'+i).classList.toggle('active',i===n));$('stepOneTag').className='rounded-full px-3 py-1 '+(n===1?'bg-brand text-white':'bg-gray-200');$('stepTwoTag').className='rounded-full px-3 py-1 '+(n>=2?'bg-brand text-white':'bg-gray-200')}
-  function goPayment(){const unit=$('bookingUnit').value,start=$('bookIn').value,end=$('bookOut').value;if(nightsBetween(start,end)<1){toast('Please choose a valid date range.');return}if(!$('guestName').value.trim()||!$('guestPhone').value.trim()||!rangeAvailable(unit,start,end)){toast(!rangeAvailable(unit,start,end)?t('noAvailability'):t('required'));return}localStorage.setItem(CONFIG.localStorageKeys.guest,JSON.stringify({name:$('guestName').value.trim(),phone:$('guestPhone').value.trim()}));const c=updatePrice();$('transferAmount').textContent=money(c.total);$('bankAccountName').textContent=CONFIG.accountName;$('bankAccountNumber').textContent=CONFIG.bankName+' · '+CONFIG.accountNumber+' · Demo Only';$('paymentNotice').textContent=BOOKING_MODE==='HOLD_2HR'?t('hold'):'DEMO ONLY – full payment simulation. No real payment accepted.';showStep(2)}
-  function backToDetails(){showStep(1)}
-  async function handleReceipt(input){const file=input.files&&input.files[0];if(!file)return;slipFileName=file.name;try{if(!file.type.startsWith('image/'))throw Error();const data=await readImage(file);slipDataUrl=data;$('receiptPreview').src=data;$('receiptPreviewWrap').classList.remove('hidden');$('receiptLabel').textContent=file.name}catch(e){slipDataUrl=null;slipFileName='';input.value='';$('receiptLabel').textContent=t('receiptError');toast(t('receiptError'))}}
-  function readImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const scale=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.78))};img.src=reader.result};reader.readAsDataURL(file)})}
-  function removeReceipt(){slipDataUrl=null;slipFileName='';$('receiptInput').value='';$('receiptPreview').src='';$('receiptPreviewWrap').classList.add('hidden');$('receiptLabel').textContent=t('removed')}
-  function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-  function generateVoucher(){const unit=$('bookingUnit').value,start=$('bookIn').value,end=$('bookOut').value;if(!rangeAvailable(unit,start,end)){toast(t('noAvailability'));showStep(1);return}if(!$('guestName').value.trim()||!$('guestPhone').value.trim()){toast(t('required'));showStep(1);return}
-    const c=updatePrice(),id=CONFIG.idPrefix+'-'+dateISO(new Date()).replaceAll('-','')+'-'+Math.floor(1000+Math.random()*9000);currentVoucher={id,unit,start,end,adults:Number($('bookAdults').value),children:Number($('bookChildren').value),tier:$('bookingTier').value,promo:c.validPromo,addons:selectedAddons(),name:$('guestName').value.trim(),phone:$('guestPhone').value.trim(),arrival:$('arrivalTime').value,requests:$('specialRequests').value,price:c,mode:BOOKING_MODE,created:Date.now()};
-    try{localStorage.setItem(CONFIG.localStorageKeys.voucher,JSON.stringify(currentVoucher))}catch(e){toast(t('quota'))}
-    if(slipDataUrl){try{sessionStorage.setItem('hlk_receipt_temp',slipDataUrl)}catch(e){toast(t('quota'))}}
-    renderVoucher();showStep(3);toast(t('success'));removeReceipt();$('promoCode').value='';
-  }
-  function renderVoucher(){if(!currentVoucher)return;const v=currentVoucher,u=UNITS[v.unit],c=v.price;const status=v.mode==='HOLD_2HR'?t('hold'):t('status');$('voucherCard').innerHTML=`<div class="flex justify-between gap-3 border-b pb-4"><div><p class="text-xs uppercase tracking-widest text-brand">${escapeHTML(CONFIG.businessName)}</p><h3 class="serif text-3xl mt-1">${t('voucher')}</h3><p class="text-xs text-inkSoft mt-1">${escapeHTML(v.id)}</p></div><span class="text-[10px] h-fit rounded-full bg-amber-100 text-amber-900 px-3 py-2">${status}</span></div><div class="grid grid-cols-2 gap-3 py-4 text-sm"><div><span class="text-xs text-inkSoft">Guest</span><p class="font-semibold">${escapeHTML(v.name)}</p></div><div><span class="text-xs text-inkSoft">WhatsApp</span><p class="font-semibold">${escapeHTML(v.phone)}</p></div><div><span class="text-xs text-inkSoft">${t('dates')}</span><p class="font-semibold">${v.start} → ${v.end}</p></div><div><span class="text-xs text-inkSoft">${t('times')}</span><p class="font-semibold">${CONFIG.checkIn} / ${CONFIG.checkOut}</p></div><div class="col-span-2"><span class="text-xs text-inkSoft">Room</span><p class="font-semibold">${u.name} · ${v.adults+v.children} guests</p></div></div><div class="border-t py-3 text-sm space-y-2"><div class="flex justify-between"><span>Room rate · ${c.n} nights</span><b>${money(c.room)}</b></div>${c.discount?`<div class="flex justify-between"><span>${t('discount')} · ${c.discountLabel}</span><b>− ${money(c.discount)}</b></div>`:''}<div class="flex justify-between"><span>${t('addons')}</span><b>${money(c.addons)}</b></div>${c.deposit?`<div class="flex justify-between"><span>${t('deposit')} (${t('returned')})</span><b>${money(c.deposit)}</b></div>`:''}<div class="flex justify-between border-t pt-3 text-lg text-brand"><b>${t('total')}</b><b>${money(c.total)}</b></div></div><div class="bg-bg rounded-xl p-3 text-xs mt-3">DEMO ONLY – @_HSTUDIO24<br>${escapeHTML(CONFIG.address)}<br>${escapeHTML(CONFIG.whatsappDisplay)}<br>Maybank · 0000 0000 0000 · Demo Only</div>`}
-  function voucherMessage(){const v=currentVoucher,c=v.price;return `${t('voucher')}\n${CONFIG.businessName}\nBooking ID: ${v.id}\n${t('status')}\nGuest: ${v.name}\nWhatsApp: ${v.phone}\nRoom: ${UNITS[v.unit].name}\n${t('dates')}: ${v.start} to ${v.end}\n${t('times')}: ${CONFIG.checkIn} / ${CONFIG.checkOut}\n${t('discount')}: ${money(c.discount)}\n${t('addons')}: ${money(c.addons)}\n${c.deposit?t('deposit')+': '+money(c.deposit):''}\n${t('total')}: ${money(c.total)}\n${CONFIG.address}\n${CONFIG.whatsappDisplay}\n${t('send')}\nDEMO ONLY – ${CONFIG.handle}` }
-  function sendWhatsApp(){if(!currentVoucher)return;window.open(waUrl(voucherMessage()),'_blank','noopener')}
-  function copyAccount(){navigator.clipboard?.writeText(CONFIG.accountNumber.replace(/\D/g,''));toast('Demo account digits copied')}
-  async function createVoucherBlob(){const v=currentVoucher,c=v.price;await document.fonts.ready;const lines=[CONFIG.businessName,t('voucher'),`Booking ID: ${v.id}`,v.mode==='HOLD_2HR'?t('hold'):t('status'),`Guest: ${v.name}`,`WhatsApp: ${v.phone}`,`Room: ${UNITS[v.unit].name}`,`${t('dates')}: ${v.start} → ${v.end}`,`${t('times')}: ${CONFIG.checkIn} / ${CONFIG.checkOut}`,`Room rate: ${money(c.room)}`,`${t('discount')}: − ${money(c.discount)}`,`${t('addons')}: ${money(c.addons)}`,...(c.deposit?[`${t('deposit')} (${t('returned')}): ${money(c.deposit)}`]:[]),`${t('total')}: ${money(c.total)}`,CONFIG.address,CONFIG.whatsappDisplay,'Maybank · 0000 0000 0000 · Demo Only','DEMO ONLY – @_HSTUDIO24'];const width=900,pad=56,lineH=42,height=pad*2+lines.length*lineH+30,canvas=document.createElement('canvas');canvas.width=width*2;canvas.height=height*2;const ctx=canvas.getContext('2d');ctx.scale(2,2);ctx.fillStyle='#F3F6F2';ctx.fillRect(0,0,width,height);ctx.fillStyle='#172B25';ctx.fillRect(0,0,width,150);ctx.fillStyle='#E8A83E';ctx.font='600 17px Inter,"Noto Sans SC",sans-serif';ctx.fillText('DEMO ONLY · '+CONFIG.handle,pad,42);ctx.fillStyle='#fff';ctx.font='600 34px "Cormorant Garamond",Georgia,serif';ctx.fillText(CONFIG.businessName,pad,91);ctx.font='16px Inter,"Noto Sans SC",sans-serif';ctx.fillText(t('voucher'),pad,124);let y=190;ctx.fillStyle='#26352F';lines.slice(2).forEach((line,i)=>{ctx.font=(line.startsWith(t('total'))?'700 20px ':'15px ')+'Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';ctx.fillText(line,pad,y);y+=lineH});ctx.strokeStyle='#d6e0d8';ctx.strokeRect(25,25,width-50,height-50);return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))}
-  async function downloadVoucher(){const blob=await createVoucherBlob();lastVoucherBlob=blob;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=CONFIG.shortCode+'-'+currentVoucher.id+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);if(!a.download){$('saveVoucherImage').src=URL.createObjectURL(blob);$('imageSaveOverlay').classList.add('open')}}
-  async function shareVoucher(){const blob=await createVoucherBlob();lastVoucherBlob=blob;const file=new File([blob],CONFIG.shortCode+'-voucher.png',{type:'image/png'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:CONFIG.businessName,text:voucherMessage()}).catch(()=>{})}else{downloadVoucher();toast('PNG prepared. Attach it in WhatsApp.');}}
-  function setupGallery(){galleryItems=[...document.querySelectorAll('.gallery-img')];galleryItems.forEach(img=>img.addEventListener('click',()=>{const visible=galleryItems.filter(x=>!x.classList.contains('hidden'));galleryIndex=visible.indexOf(img);window.galleryVisible=visible;showGalleryItem()}));document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');galleryItems.forEach(img=>img.classList.toggle('hidden',btn.dataset.filter!=='all'&&img.dataset.cat!==btn.dataset.filter))}))}
-  function showGalleryItem(){const arr=window.galleryVisible||galleryItems;const img=arr[galleryIndex];if(!img)return;$('lightboxImage').src=img.src;$('lightboxImage').alt=img.alt;$('lightboxCaption').textContent=img.dataset.caption;$('lightboxCounter').textContent=(galleryIndex+1)+' / '+arr.length;$('lightbox').classList.add('open');document.body.style.overflow='hidden'}
-  function galleryMove(n){const arr=window.galleryVisible||galleryItems;galleryIndex=(galleryIndex+n+arr.length)%arr.length;showGalleryItem()}
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal-backdrop.open').forEach(m=>closeModal(m.id))}if($('lightbox').classList.contains('open')){if(e.key==='ArrowRight')galleryMove(1);if(e.key==='ArrowLeft')galleryMove(-1)}})
-  let touchX=0;$('lightbox').addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX);$('lightbox').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>45)galleryMove(dx<0?1:-1)});
-  function showUnit(id){const u=UNITS[id];$('unitModalContent').innerHTML=`<img src="${u.photo}" class="w-full h-64 object-cover rounded-2xl"><p class="text-xs uppercase tracking-widest text-brand font-bold mt-5">Room details</p><h2 class="serif text-4xl mt-1">${u.name}</h2><p class="mt-3 text-sm text-inkSoft">${u.beds}</p><div class="flex flex-wrap gap-2 mt-4">${u.features.map(f=>`<span class="bg-brandLight text-brand rounded-full px-3 py-2 text-xs">${f}</span>`).join('')}</div><div class="mt-6 flex justify-between items-center"><div><b class="text-2xl">${money(u.price)}</b><span class="text-xs text-inkSoft"> / night · Saver</span></div><button class="btn btn-primary" onclick="selectUnit('${id}')">Book this room</button></div>`;$('unitModal').classList.add('open');document.body.style.overflow='hidden'}
-  function selectUnit(id){closeModal('unitModal');$('bookingUnit').value=id;$('bookingTier').value=tier;openBooking();updatePrice()}
-  function setTier(v){tier=v;$('saverToggle').classList.toggle('active',v==='saver');$('flexToggle').classList.toggle('active',v==='flex');$('bookingTier').value=v;updatePrice()}
-  document.querySelectorAll('.tab[data-cap]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-cap]').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.room-card').forEach(c=>c.classList.toggle('hidden',b.dataset.cap!=='all'&&UNITS[c.dataset.id].capacity!==Number(b.dataset.cap)))}));
-  $('quickIn').addEventListener('change',()=>{const d=parseDate($('quickIn').value);if(d){d.setDate(d.getDate()+1);$('quickOut').min=dateISO(d);if(parseDate($('quickOut').value)<=parseDate($('quickIn').value))$('quickOut').value=dateISO(d)}});
-  $('quickSearch').addEventListener('submit',e=>{e.preventDefault();const start=$('quickIn').value,end=$('quickOut').value,party=Number($('quickAdults').value)+Number($('quickChildren').value);if(nightsBetween(start,end)<1){toast('Please choose a valid date range.');return}let available=Object.keys(UNITS).filter(id=>UNITS[id].capacity>=party&&rangeAvailable(id,start,end));$('searchStatus').classList.remove('hidden');$('searchStatusText').textContent=available.length+' '+t('available');document.querySelectorAll('.room-card').forEach(c=>c.classList.toggle('hidden',!available.includes(c.dataset.id)));$('bookIn').value=start;$('bookOut').value=end;$('bookAdults').value=$('quickAdults').value;$('bookChildren').value=$('quickChildren').value;$('bookingUnit').value=available[0]||'double';$('rooms').scrollIntoView({behavior:'smooth'})});
-  function resetSearch(){$('searchStatus').classList.add('hidden');document.querySelectorAll('.room-card').forEach(c=>c.classList.remove('hidden'));document.querySelector('.tab[data-cap="all"]').click()}
-  function shiftCalendar(n){calendarOffset=Math.max(0,Math.min(10,calendarOffset+n));renderCalendar()}
-  function renderCalendar(){const base=new Date(today.getFullYear(),today.getMonth()+calendarOffset,1);$('calendarMonths').innerHTML=[0,1].map(add=>{const first=new Date(base.getFullYear(),base.getMonth()+add,1),month=first.getMonth(),year=first.getFullYear(),days=new Date(year,month+1,0).getDate(),offset=first.getDay(),names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let cells=names.map(n=>`<div class="text-center text-xs text-inkSoft py-2">${n}</div>`).join('');for(let i=0;i<offset;i++)cells+='<div></div>';for(let d=1;d<=days;d++){const date=new Date(year,month,d),iso=dateISO(date),past=date<today,unit=$('calendarUnit').value,booked=isBooked(unit,iso),sel=calendarStart&&iso>=calendarStart&&calendarEnd&&iso<calendarEnd,edge=iso===calendarStart?'start':iso===calendarEnd?'end':'',canEnd=booked&&calendarStart&&!calendarEnd&&iso>calendarStart&&rangeAvailable(unit,calendarStart,iso),off=past||(booked&&!canEnd&&!edge);cells+=`<button class="calendar-day ${past?'disabled':''} ${booked?'booked':''} ${date.getTime()===today.getTime()?'today':''} ${sel?'selected':''} ${edge}" ${off?'disabled':''} onclick="pickCalendarDate('${iso}')">${d}</button>`}return `<div><h3 class="font-semibold mb-3">${first.toLocaleString({en:'en',bm:'ms',zh:'zh-CN'}[lang],{month:'long',year:'numeric'})}</h3><div class="grid grid-cols-7 gap-1">${cells}</div></div>`}).join('');updateCalendarSummary()}
-  $('calendarUnit').addEventListener('change',()=>{calendarStart=null;calendarEnd=null;renderCalendar()});
-  function pickCalendarDate(iso){if(!calendarStart||calendarEnd||iso<=calendarStart){calendarStart=iso;calendarEnd=null}else{calendarEnd=iso;if(!rangeAvailable($('calendarUnit').value,calendarStart,calendarEnd)){toast(t('noAvailability'));calendarEnd=null;return}}renderCalendar()}
-  function updateCalendarSummary(){if(!calendarStart||!calendarEnd){$('calendarSummary').textContent=t('chooseDates');$('calendarPrice').textContent='';return}const id=$('calendarUnit').value,c=calc(id,calendarStart,calendarEnd,tier,[],'');$('calendarSummary').textContent=UNITS[id].name;$('calendarPrice').textContent=`${calendarStart} → ${calendarEnd} · ${c.n} nights · ${money(c.total)}`}
-  function bookCalendarSelection(){if(!calendarStart||!calendarEnd){toast(t('chooseDates'));return}if(!rangeAvailable($('calendarUnit').value,calendarStart,calendarEnd)){toast(t('noAvailability'));return}$('bookingUnit').value=$('calendarUnit').value;$('bookIn').value=calendarStart;$('bookOut').value=calendarEnd;openBooking()}
-  function calendarEnquiry(){const msg=`Availability enquiry: ${UNITS[$('calendarUnit').value].name}, ${calendarStart||'date TBC'} to ${calendarEnd||'date TBC'}.`;window.open(waUrl(msg),'_blank','noopener')}
-  function ownerCalc(){const r=+$('ownerRate').value,b=+$('ownerBookings').value,n=+$('ownerNights').value,p=+$('ownerCommission').value/100;const save=r*b*n*p;$('ownerResult').textContent=`Estimated OTA commission savings: ${money(save)} / month · ${money(save*12)} / year.`}
-  ['ownerRate','ownerBookings','ownerNights','ownerCommission'].forEach(id=>$(id).addEventListener('input',ownerCalc));
-  function setupReveal(){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));const links=[...document.querySelectorAll('.bottom-nav a')],pill=document.querySelector('.bottom-nav .pill');const spy=()=>{let n=0;links.forEach((a,i)=>{if(i&&$(a.hash.slice(1)).getBoundingClientRect().top<innerHeight*.4)n=i});links.forEach((a,i)=>a.classList.toggle('active',i===n));pill.style.transform=`translateX(${n*100}%)`};addEventListener('scroll',spy,{passive:true});spy()}
-  window.addEventListener('scroll',()=>{$('siteHeader').classList.toggle('shadow-md',window.scrollY>30)});
-  function shareVoucherFallback(){downloadVoucher()}
-  /* Page translations: English | BM | 中文 */
-  const TX={};`
-DEMO ONLY: Sample design preview crafted for Highland Homestay Kundasang by @_HSTUDIO24. No real payments are accepted here.|DEMO SAHAJA: Contoh reka bentuk untuk Highland Homestay Kundasang oleh @_HSTUDIO24. Tiada bayaran sebenar diterima.|仅供演示：@_HSTUDIO24 为 Highland Homestay Kundasang 制作的设计样本，不接受真实付款。
-Mountain balcony retreat|Penginapan balkoni gunung|山景阳台民宿
-Stay|Penginapan|住宿
-Gallery|Galeri|相册
-Availability|Kekosongan|空房查询
-Offers|Tawaran|优惠
-Facilities|Kemudahan|设施
-Book now|Tempah|立即预订
-Home|Utama|首页
-Rooms|Bilik|客房
-Dates|Tarikh|日期
-A slower stay above the clouds|Percutian santai di atas awan|云端之上的慢时光
-Wake up to|Bangun menyaksikan|醒来即见
-Mount Kinabalu.|Gunung Kinabalu.|京那巴鲁山
-A modern highland retreat with open balcony views, comfortable suites and the cool mountain air of Kundasang, Sabah.|Penginapan tanah tinggi moden dengan pemandangan balkoni, suite selesa dan udara sejuk Kundasang, Sabah.|现代高原民宿，享开阔阳台景观、舒适套房与沙巴昆达山的清凉空气。
-Explore rooms|Lihat bilik|浏览客房
-Plan your stay|Rancang penginapan|规划行程
-Find your mountain escape|Cari percutian gunung anda|寻找您的山间假期
-Live booking is disabled · Demo preview|Tempahan langsung dimatikan · Pratonton demo|未开放真实预订 · 演示预览
-Check-in|Daftar masuk|入住
-Check-out|Daftar keluar|退房
-Adults|Dewasa|成人
-Children|Kanak-kanak|儿童
-Check availability|Semak kekosongan|查询空房
-Reset|Set semula|重置
-Stay your way|Menginap ikut cara anda|随心入住
-Rooms & suites|Bilik & suite|客房与套房
-Comfortable spaces made for a refreshing highland break.|Ruang selesa untuk percutian menyegarkan di tanah tinggi.|舒适空间，让您尽享清新高原假期。
-All rooms|Semua bilik|全部客房
-2–3 guests|2–3 tetamu|2–3 人
-4 guests|4 tetamu|4 人
-5 guests|5 tetamu|5 人
-Double / Comfort Triple|Bilik Double / Triple|双人／舒适三人房
-Family Suite|Suite Keluarga|家庭套房
-King Suite · Mountain View|Suite King · Pemandangan Gunung|山景特大床套房
-2–3 Pax|2–3 orang|2–3 人
-4 Pax|4 orang|4 人
-5 Pax|5 orang|5 人
-Hill / landmark view · Private bathroom · Kettle · Outdoor dining area|Pemandangan bukit · Bilik air peribadi · Cerek · Ruang makan luar|山景／地标景 · 独立卫浴 · 热水壶 · 户外用餐区
-2 Queen beds / sofa bed · Direct Mount Kinabalu view|2 katil Queen / sofa katil · Pemandangan terus Kinabalu|2 张大床／沙发床 · 直面京那巴鲁山
-2 King beds · 441 sq ft · Large windows / balcony facing Mount Kinabalu|2 katil King · 441 kaki persegi · Tingkap besar / balkoni menghadap Kinabalu|2 张特大床 · 441 平方英尺 · 大窗／阳台面向京那巴鲁山
-/ night|/ malam|／晚
-/ night · Saver|/ malam · Jimat|／晚 · 优惠价
-Details|Butiran|详情
-Choose your rate|Pilih kadar anda|选择房价方案
-Direct Saver: full payment, non-refundable, one date change with 7 days' notice. Flexible: +15%, free date change/cancellation up to 48 hours before check-in.|Jimat: bayaran penuh, tiada bayaran balik, satu pertukaran tarikh dengan notis 7 hari. Fleksibel: +15%, tukar/batal percuma hingga 48 jam sebelum daftar masuk.|优惠价：全额付款，不可退款，提前 7 天可改期一次。灵活价：+15%，入住前 48 小时可免费改期／取消。
-Saver|Jimat|优惠价
-Flexible +15%|Fleksibel +15%|灵活价 +15%
-A glimpse of Kundasang|Sekilas Kundasang|昆达山掠影
-The highland feeling|Suasana tanah tinggi|高原风情
-Illustrative inspiration photos for this website demo.|Foto ilustrasi untuk demo laman web ini.|本演示网站的示意图片。
-All Photos|Semua Foto|全部照片
-Kinabalu Balcony View|Pemandangan Balkoni|阳台山景
-Rooms & Suites|Bilik & Suite|客房与套房
-Exterior & Facilities|Luaran & Kemudahan|外观与设施
-Plan ahead|Rancang awal|提前规划
-Availability calendar|Kalendar kekosongan|空房日历
-Demo availability only. Confirm actual dates with the property before payment.|Kekosongan demo sahaja. Sahkan tarikh dengan pihak homestay sebelum membayar.|仅为演示房态，付款前请向民宿确认实际日期。
-Sun|Ahd|日
-Mon|Isn|一
-Tue|Sel|二
-Wed|Rab|三
-Thu|Kha|四
-Fri|Jum|五
-Sat|Sab|六
-🟩 Selected|🟩 Dipilih|🟩 已选
-▨ Demo booked|▨ Ditempah (demo)|▨ 已订（演示）
-○ Today|○ Hari ini|○ 今天
-Grey = unavailable / past|Kelabu = tiada / berlalu|灰色 = 不可订／已过
-Your selection|Pilihan anda|您的选择
-WhatsApp enquiry|Tanya di WhatsApp|WhatsApp 咨询
-Book selected dates|Tempah tarikh dipilih|预订所选日期
-A little extra value|Nilai tambah|额外礼遇
-Stay longer,|Menginap lama,|住得越久，
-save more.|lebih jimat.|省得越多。
-Automatic room-rate savings are calculated when you book. Only the single best discount applies.|Diskaun dikira automatik semasa tempahan. Hanya diskaun terbaik digunakan.|预订时自动计算优惠，仅适用最优的一项折扣。
-3+ nights|3+ malam|3 晚以上
-5+ nights|5+ malam|5 晚以上
-5% off|Diskaun 5%|95 折
-10% off|Diskaun 10%|9 折
-Promo codes|Kod promo|优惠码
-· 10% off|· diskaun 10%|· 9 折
-· 12% off Sunday–Thursday nights.|· diskaun 12% malam Ahad–Khamis.|· 周日至周四晚 88 折。
-Thoughtful essentials|Keperluan lengkap|贴心配备
-Facilities & house notes|Kemudahan & peraturan|设施与入住须知
-⌁ Free WiFi|⌁ WiFi percuma|⌁ 免费 WiFi
-♨ Water heater|♨ Pemanas air|♨ 热水器
-✦ Hairdryer|✦ Pengering rambut|✦ 吹风机
-⌂ Shared kitchen|⌂ Dapur kongsi|⌂ 共享厨房
-◫ Common living room|◫ Ruang tamu kongsi|◫ 公共客厅
-☼ Common balcony|☼ Balkoni kongsi|☼ 公共阳台
-♨ BBQ area|♨ Kawasan BBQ|♨ 烧烤区
-☕ Cool highland air|☕ Udara sejuk|☕ 清凉高原空气
-Before you arrive|Sebelum anda tiba|抵达前须知
-Check-in:|Daftar masuk:|入住：
-Check-out:|Daftar keluar:|退房：
-3:00 PM   ·|3:00 petang   ·|下午 3:00   ·
-11:00 AM|11:00 pagi|上午 11:00
-Hill route & parking:|Laluan bukit & parkir:|山路与停车：
-The road up to the homestay on Jalan Sinisian is quite steep (around 45 degrees), and the parking area is slightly sloped. Compact cars can go up carefully. Arriving before dark is recommended.|Jalan naik di Jalan Sinisian agak curam (sekitar 45 darjah) dan tempat parkir sedikit condong. Kereta kompak boleh naik dengan berhati-hati. Disyorkan tiba sebelum gelap.|Jalan Sinisian 上山路段较陡（约 45 度），停车场略有坡度。小型车小心驾驶可以上去，建议天黑前抵达。
-Shared spaces:|Ruang kongsi:|公共空间：
-Please keep the kitchen and common living areas tidy and respect other guests.|Sila jaga kebersihan dapur dan ruang tamu serta hormati tetamu lain.|请保持厨房与客厅整洁，尊重其他住客。
-Quiet enjoyment:|Jaga ketenteraman:|保持安静：
-Be considerate of other guests, especially at night. No parties or excessive noise.|Hormati tetamu lain, terutama waktu malam. Tiada parti atau bunyi bising.|请顾及其他住客，尤其在夜间。禁止派对和喧哗。
-Guest notes|Catatan tetamu|住客留言
-A stay to remember|Penginapan yang dikenang|难忘的入住体验
-Sample reviews for this demo — not verified guest testimonials.|Ulasan contoh untuk demo — bukan testimoni sebenar.|演示用示例评价，并非真实住客评价。
-“The mountain view made the morning feel special.”|“Pemandangan gunung menjadikan pagi istimewa.”|“山景让清晨格外特别。”
-“A cosy place to unwind after exploring Kundasang.”|“Tempat selesa berehat selepas meneroka Kundasang.”|“游览昆达山后放松的温馨之处。”
-“Loved having a shared kitchen and balcony.”|“Suka dapur dan balkoni kongsi.”|“很喜欢共享厨房和阳台。”
-— Sample guest|— Tetamu contoh|— 示例住客
-Explore the highlands|Teroka tanah tinggi|探索高原
-Around Kundasang|Sekitar Kundasang|昆达山周边
-Kundasang War Memorial|Tugu Peringatan Perang Kundasang|昆达山战争纪念公园
-A peaceful memorial garden and local landmark.|Taman peringatan yang tenang dan mercu tanda tempatan.|宁静的纪念花园，当地地标。
-Desa Cattle Dairy Farm|Ladang Tenusu Desa Cattle|Desa 乳牛牧场
-Known for its mountain scenery and dairy farm experience.|Terkenal dengan pemandangan gunung dan pengalaman ladang tenusu.|以山景和牧场体验闻名。
-Kinabalu Park|Taman Kinabalu|京那巴鲁公园
-A gateway to the region's remarkable mountain biodiversity.|Pintu masuk kepada biodiversiti gunung yang menakjubkan.|通往丰富高山生态的门户。
-Local weather|Cuaca setempat|当地天气
-Weather information is currently unavailable. Kundasang can be cool and misty; check a live forecast before travelling.|Maklumat cuaca tiada buat masa ini. Kundasang boleh jadi sejuk dan berkabus; semak ramalan sebelum bertolak.|暂无天气信息。昆达山较凉且常有雾，出行前请查看实时预报。
-Find us in Kundasang|Cari kami di Kundasang|在昆达山找到我们
-Your highland hideaway.|Persembunyian tanah tinggi anda.|您的高原秘境。
-Approximately 1.3 km from Kundasang Cabbage Roundabout / Kundasang War Memorial.|Kira-kira 1.3 km dari Bulatan Kubis / Tugu Peringatan Kundasang.|距昆达山高丽菜圆环／战争纪念公园约 1.3 公里。
-WhatsApp us ↗|WhatsApp kami ↗|WhatsApp 联系 ↗
-A mountain balcony retreat in Sabah, Malaysia.|Penginapan balkoni gunung di Sabah, Malaysia.|马来西亚沙巴的山景阳台民宿。
-Website concept by|Konsep laman oleh|网站概念设计
-All booking and payment features are simulated.|Semua ciri tempahan dan bayaran adalah simulasi.|所有预订与付款功能均为模拟。
-Direct booking · Demo|Tempahan terus · Demo|直接预订 · 演示
-Reserve your stay|Tempah penginapan|预订住宿
-1 · Your stay|1 · Penginapan|1 · 住宿信息
-2 · Demo payment|2 · Bayaran demo|2 · 演示付款
-Room|Bilik|房型
-Rate type|Jenis kadar|价格类型
-Direct Saver Rate|Kadar Jimat|优惠价
-Instant Priority / Flexible (+15%)|Keutamaan / Fleksibel (+15%)|优先灵活价 (+15%)
-Full name *|Nama penuh *|姓名 *
-Arrival time|Masa ketibaan|抵达时间
-Special requests|Permintaan khas|特殊要求
-e.g. 4:00 PM|cth. 4:00 petang|例如：下午 4:00
-Promo code|Kod promo|优惠码
-Optional add-ons|Tambahan pilihan|可选附加项目
-BBQ set|Set BBQ|烧烤套装
-RM 45 / set|RM 45 / set|RM 45／套
-Breakfast|Sarapan|早餐
-RM 20 / pax|RM 20 / orang|RM 20／人
-Dinner catering|Katering makan malam|晚餐餐饮
-RM 35 / pax · vegetarian option|RM 35 / orang · pilihan vegetarian|RM 35／人 · 可选素食
-Continue to demo payment →|Teruskan ke bayaran demo →|继续演示付款 →
-Room rate|Kadar bilik|房费
-Automatic discounts apply when eligible.|Diskaun automatik jika layak.|符合条件时自动享受折扣。
-✓ Promo applied. Best available discount selected.|✓ Promo digunakan. Diskaun terbaik dipilih.|✓ 优惠已使用，已选最优折扣。
-Code invalid or weekday conditions not met.|Kod tidak sah atau syarat hari tidak dipenuhi.|优惠码无效或不符合平日条件。
-DEMO ONLY – no real payment.|DEMO SAHAJA – tiada bayaran sebenar.|仅供演示 – 无真实付款。
-This is a sample transfer screen. Do not transfer money. No payment is processed or verified.|Ini skrin pindahan contoh. Jangan pindahkan wang. Tiada bayaran diproses atau disahkan.|此为示例转账页面，请勿转账。不会处理或核实任何付款。
-Demo account name|Nama akaun demo|演示账户名称
-Demo account number|Nombor akaun demo|演示账号
-Demo transfer amount|Jumlah pindahan demo|演示转账金额
-Copy digits|Salin nombor|复制账号
-Upload a receipt screenshot (optional demo image)|Muat naik tangkapan skrin resit (pilihan)|上传收据截图（可选）
-Remove receipt|Buang resit|移除收据
-Demo only. No real payment accepted.|Demo sahaja. Tiada bayaran sebenar.|仅供演示，不接受真实付款。
-DEMO ONLY – full payment simulation. No real payment accepted.|DEMO SAHAJA – simulasi bayaran penuh. Tiada bayaran sebenar.|仅供演示 – 模拟全额付款。
-Back|Kembali|返回
-Generate demo voucher|Jana baucar demo|生成演示凭证
-Download voucher PNG|Muat turun baucar PNG|下载凭证 PNG
-Send to WhatsApp|Hantar ke WhatsApp|发送到 WhatsApp
-Share voucher file|Kongsi fail baucar|分享凭证文件
-Close|Tutup|关闭
-WhatsApp opens a pre-filled message. Attach your receipt and voucher PNG in the chat if needed.|WhatsApp dibuka dengan mesej siap diisi. Lampirkan resit dan PNG baucar jika perlu.|WhatsApp 将打开预填消息，如需请附上收据和凭证。
-Guest|Tetamu|住客
-Room details|Butiran bilik|房间详情
-Book this room|Tempah bilik ini|预订此房
-Long-press the image to save it|Tekan lama imej untuk simpan|长按图片保存
-Please choose a valid date range.|Sila pilih julat tarikh yang sah.|请选择有效的日期范围。
-Demo account digits copied|Nombor akaun demo disalin|演示账号已复制
-Saved Voucher · View|Baucar Disimpan · Lihat|已保存凭证 · 查看
-Suite with Mountain View / King Suite|Suite King Pemandangan Gunung|山景特大床套房
-Double / Comfort Triple Room|Bilik Double / Triple Selesa|双人／舒适三人房
-Family Suite / Double or Twin Room|Suite Keluarga / Double atau Twin|家庭套房／双床房
-1 Queen bed / selected triple setup|1 katil Queen / susunan triple terpilih|1 张大床／部分可三人
-2 Queen beds / sofa bed|2 katil Queen / sofa katil|2 张大床／沙发床
-2 King beds|2 katil King|2 张特大床
-Hill / landmark view|Pemandangan bukit / mercu tanda|山景／地标景
-Private bathroom|Bilik air peribadi|独立卫浴
-Electric kettle|Cerek elektrik|电热水壶
-Outdoor dining area|Ruang makan luar|户外用餐区
-Direct Mount Kinabalu view|Pemandangan terus Kinabalu|直面京那巴鲁山
-Family-friendly layout|Susun atur mesra keluarga|适合家庭的布局
-Large windows|Tingkap besar|大窗户
-441 sq ft|441 kaki persegi|441 平方英尺
-Windows / balcony facing the mountain|Tingkap / balkoni menghadap gunung|窗户／阳台面向神山
-WhatsApp *|WhatsApp *|WhatsApp *
-`.trim().split('\n').forEach(l=>{const[e,m,z]=l.split('|');TX[e]={bm:m,zh:z}});
-  const seen=new WeakMap();
-  function tr(en){const k=en.trim();if(lang==='en'||!k)return en;if(TX[k])return en.replace(k,()=>TX[k][lang]);const zh=lang==='zh';
-    return en.replace(/(\d+) nights/,(m,n)=>zh?n+' 晚':n+' malam').replace(/(\d+) guests$/,(m,n)=>zh?n+' 位住客':n+' tetamu').replace(/^Room rate/,TX['Room rate'][lang])}
-  function swap(node,key,get,set){let all=seen.get(node);if(!all)seen.set(node,all={});let s=all[key];const now=get();if(!s||now!==s.out)s=all[key]={en:now};s.out=tr(s.en);if(now!==s.out)set(s.out)}
-  function applyLang(root=document.body){const w=document.createTreeWalker(root,NodeFilter.SHOW_ALL);let n=root;do{
-    if(n.nodeType===3){const x=n;if(!x.parentElement?.closest('script,style,#languageSelect'))swap(x,'t',()=>x.nodeValue,v=>x.nodeValue=v)}
-    else if(n.nodeType===1&&n.placeholder){const x=n;swap(x,'p',()=>x.placeholder,v=>x.placeholder=v)}
-  }while(n=w.nextNode())}
-  new MutationObserver(()=>applyLang()).observe(document.body,{childList:true,subtree:true,characterData:true});
-  init();
-  try{const v=localStorage.getItem('hlk_lang');if(v){$('languageSelect').value=v;setLang(v)}}catch(e){}
-  </script>
-</body>
-</html>
+</script>
+</body></html>
